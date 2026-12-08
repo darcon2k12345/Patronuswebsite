@@ -229,6 +229,9 @@ Use this space to shape your message, outline a project or prepare a simple one-
           </div>
         </div>
         <div class="portal-divider"></div>
+        <div class="portal-card-head"><div><h4>Zoho Invoice</h4><p class="muted portal-small">Check the secure connection to your Zoho organisation.</p></div><button type="button" class="btn" id="portal-test-zoho">Test Zoho connection</button></div>
+        <div id="portal-zoho-result" class="portal-message" role="status" aria-live="polite"></div>
+        <div class="portal-divider"></div>
         <div class="portal-card-head"><div><h4>All licences</h4><p class="muted portal-small">Review, suspend or reactivate assigned licences.</p></div><button type="button" class="btn" id="portal-refresh-admin">Refresh</button></div>
         <div id="portal-admin-licenses" class="portal-admin-list"><p class="muted">Loading licences…</p></div>
         <p class="portal-note">Enterprise organisation controls and payment-triggered licence activation are not enabled yet. Licences assigned here are manual administrator assignments.</p>
@@ -541,6 +544,35 @@ byId("portal-refresh-admin").addEventListener("click", async () => {
     await loadAdminData();
   } catch (error) {
     alert("Could not refresh administrator data: " + error.message);
+  }
+});
+byId("portal-test-zoho").addEventListener("click", async () => {
+  const button = byId("portal-test-zoho");
+  const result = byId("portal-zoho-result");
+  button.disabled = true;
+  result.textContent = "Checking Zoho connection…";
+  result.className = "portal-message";
+  try {
+    const { data, error } = await supabase.functions.invoke("zoho-test-connection", { method: "GET" });
+    if (error) {
+      let message = error.message || "Zoho connection test failed.";
+      try {
+        if (error.context && typeof error.context.json === "function") {
+          const body = await error.context.json();
+          if (body && body.error) message = body.error;
+        }
+      } catch (_) {}
+      throw new Error(message);
+    }
+    if (!data || !data.connected) throw new Error((data && data.error) || "Zoho connection test failed.");
+    const organisations = (data.organizations || []).map((org) => (org.name || "Zoho organisation") + (org.currency_code ? " (" + org.currency_code + ")" : ""));
+    result.textContent = "Connected successfully. " + (organisations.length ? "Organisation: " + organisations.join(", ") : "Zoho returned no organisation names.");
+    result.className = "portal-message success";
+  } catch (error) {
+    result.textContent = "Connection test failed: " + error.message;
+    result.className = "portal-message error";
+  } finally {
+    button.disabled = false;
   }
 });
 supabase.auth.onAuthStateChange((event, session) => {
