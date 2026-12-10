@@ -79,6 +79,7 @@
 @media(max-width:850px){.portal-auth,.portal-grid,.portal-admin-columns{grid-template-columns:1fr}.portal-auth{gap:20px}.portal-app-list{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.portal-auth{padding:20px}.portal-welcome{align-items:flex-start;flex-direction:column}.portal-card{padding:17px}.portal-app-list{grid-template-columns:1fr}.portal-license,.portal-admin-license{align-items:flex-start;flex-direction:column}.portal-admin-license{display:flex}.portal-license-actions{width:100%;flex-wrap:wrap}}
 
+.checkout-app-select{width:100%;background:#090b12;color:white;border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}.price-card [data-checkout-product]{margin-top:auto}.price-card{display:flex;flex-direction:column}.price-card ul{flex:1}
 </style>
 </head>
 <body>
@@ -124,7 +125,7 @@
 Use this space to shape your message, outline a project or prepare a simple one-page document. When you're ready, export it as a PDF.</p></article><div class="preview-caption">DOCUMENT PREVIEW · A4-FRIENDLY LAYOUT</div></div></div></div>
 </div></div></section>
 <section class="section" id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">Made with a love for design</div><h2>For the love of <span class="gradient">making things beautiful.</span></h2><p>Patronus is built around the joy of creating — thoughtful details, expressive images, purposeful layouts and the satisfaction of bringing an idea to life.</p></div><div class="gallery-grid"><div class="gallery-item"><span class="eyebrow">01 / Identity systems</span><div class="abstract">P<span style="color:#b4a7ff">/</span></div><div><b>The joy of a strong idea.</b><p>Turning a spark of inspiration into a mark with meaning.</p></div></div><div class="gallery-item"><span class="eyebrow blue">02 / Image craft</span><div class="abstract" style="color:#80baff">◉</div><div><b>Finding the feeling.</b><p>Shaping light and colour until the image feels just right.</p></div></div><div class="gallery-item"><span class="eyebrow red">03 / Publishing</span><div class="abstract" style="color:#ff8292">▤</div><div><b>Making every page matter.</b><p>Giving good ideas a beautiful place to live.</p></div></div><div class="gallery-item"><span class="eyebrow green">04 / Creative flow</span><div class="abstract" style="color:#65d6a0">✳</div><div><b>Made with curiosity.</b><p>Enjoying every step from first sketch to finished work.</p></div></div></div></div></section>
-<section class="section" id="pricing"><div class="wrap"><div class="section-head"><div class="eyebrow">Patronus plans</div><h2>Choose your <span class="gradient">creative toolkit.</span></h2><p>Clear options for independent creators, complete creative workflows and growing organisations.</p></div><div class="price-grid"><article class="price-card"><div class="eyebrow">Choose one app</div><h3>Patronus Singular</h3><div class="price">£19.99</div><div class="muted" style="font-size:12px">One Patronus app of your choice</div><ul><li>Choose Designcraft, Photocraft or PDFcraft</li><li>Access to your selected app</li><li>Ideal for focused creative work</li></ul><a href="mailto:hello@patronus.studio?subject=Patronus%20Singular%20access" class="btn">Choose a singular app</a></article><article class="price-card featured"><div class="eyebrow" style="color:#b8adff">All-in-one creative suite</div><h3>Patronus Creative Cloud</h3><div class="price">£29.99</div><div class="muted" style="font-size:12px">The complete three-app ecosystem</div><ul><li>Designcraft, Photocraft and PDFcraft</li><li>Move between all three creative tools</li><li>One connected creative workspace</li></ul><a href="mailto:hello@patronus.studio?subject=Patronus%20Creative%20Cloud" class="btn primary">Explore Creative Cloud</a></article><article class="price-card"><div class="eyebrow">For organisations</div><h3>Enterprise</h3><div class="price">£39.99</div><div class="muted" style="font-size:12px">For teams and professional environments</div><ul><li>Access to the Patronus creative suite</li><li>Designed for team and business use</li><li>Enquire about organisational needs</li></ul><a href="mailto:hello@patronus.studio?subject=Patronus%20Enterprise" class="btn">Enquire about Enterprise</a></article></div><p class="notice" style="margin-top:18px">Prices are displayed as supplied. Connect a secure billing provider before taking payments or activating subscriptions.</p></div></section>
+<section class="section" id="pricing"><div class="wrap"><div class="section-head"><div class="eyebrow">Patronus plans</div><h2>Choose your <span class="gradient">creative toolkit.</span></h2><p>Clear options for independent creators, complete creative workflows and growing organisations.</p></div><div class="price-grid"><article class="price-card"><div class="eyebrow">Choose one app</div><h3>Patronus Singular</h3><div class="price">£19.99 <span class="muted" style="font-size:12px;font-weight:400">/ month</span></div><div class="muted" style="font-size:12px">One Patronus app of your choice</div><label class="field" style="margin:16px 0 12px"><span>Choose your app</span><select id="singular-app-choice" class="checkout-app-select"><option value="designcraft">Patronus Design</option><option value="photocraft">Patronus Photo</option><option value="pdfcraft">Patronus PDF</option></select></label><ul><li>Choose Designcraft, Photocraft or PDFcraft</li><li>Access to your selected app</li><li>Ideal for focused creative work</li></ul><button type="button" class="btn" data-checkout-product="singular">Subscribe to Singular</button></article><article class="price-card featured"><div class="eyebrow" style="color:#b8adff">All-in-one creative suite</div><h3>Patronus Creative Cloud</h3><div class="price">£29.99 <span class="muted" style="font-size:12px;font-weight:400">/ month</span></div><div class="muted" style="font-size:12px">The complete three-app ecosystem</div><ul><li>Designcraft, Photocraft and PDFcraft</li><li>Move between all three creative tools</li><li>One connected creative workspace</li></ul><button type="button" class="btn primary" data-checkout-product="creative_suite">Subscribe to Creative Cloud</button></article><article class="price-card"><div class="eyebrow">For organisations</div><h3>Enterprise</h3><div class="price">£39.99 <span class="muted" style="font-size:12px;font-weight:400">/ month</span></div><div class="muted" style="font-size:12px">For teams and professional environments</div><ul><li>Access to the Patronus creative suite</li><li>Designed for team and business use</li><li>Enterprise administration features are in development</li></ul><a href="mailto:hello@patronus.studio?subject=Patronus%20Enterprise" class="btn">Enquire about Enterprise</a></article></div><p class="notice" id="pricing-checkout-message" role="status" aria-live="polite" style="margin-top:18px">Test mode only: checkout uses Stripe test payments and no real money is charged. Enterprise checkout will open when its administration features are ready.</p></div></section>
 </main>
 
 <section class="account" id="account">
@@ -280,6 +281,52 @@ const authMessage = byId("portal-auth-message");
 let currentUser = null;
 let adminCustomers = [];
 let adminLicenses = [];
+
+// Secure Stripe Checkout (test mode). Customers must sign in before checkout.
+document.querySelectorAll("[data-checkout-product]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const product_code = button.dataset.checkoutProduct;
+    const app_code = product_code === "singular" ? byId("singular-app-choice").value : null;
+    const message = byId("pricing-checkout-message");
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = "Preparing secure checkout…";
+    message.textContent = "";
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) {
+        message.textContent = "Please sign in or create a Patronus account before subscribing.";
+        byId("account").classList.add("active");
+        showAuthMode("login");
+        byId("account").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const { data, error } = await supabase.functions.invoke("create-checkout-session", {
+        body: { product_code, app_code }
+      });
+      if (error) {
+        let detail = error.message || "Checkout could not be started.";
+        try {
+          if (error.context && typeof error.context.json === "function") {
+            const body = await error.context.json();
+            if (body && body.error) detail = body.error;
+          }
+        } catch (_) {}
+        throw new Error(detail);
+      }
+      if (!data || typeof data.url !== "string" || !data.url.startsWith("https://checkout.stripe.com/")) {
+        throw new Error((data && data.error) || "Stripe did not return a valid checkout link.");
+      }
+      window.location.assign(data.url);
+    } catch (error) {
+      message.textContent = error.message || "Checkout could not be started. Please try again.";
+      message.className = "notice";
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  });
+});
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
