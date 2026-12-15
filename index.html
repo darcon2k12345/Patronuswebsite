@@ -80,6 +80,32 @@
 @media(max-width:560px){.portal-auth{padding:20px}.portal-welcome{align-items:flex-start;flex-direction:column}.portal-card{padding:17px}.portal-app-list{grid-template-columns:1fr}.portal-license,.portal-admin-license{align-items:flex-start;flex-direction:column}.portal-admin-license{display:flex}.portal-license-actions{width:100%;flex-wrap:wrap}}
 
 .checkout-app-select{width:100%;background:#090b12;color:white;border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}.price-card [data-checkout-product]{margin-top:auto}.price-card{display:flex;flex-direction:column}.price-card ul{flex:1}
+
+/* Patronus hero: refined motion and depth */
+.hero-art{isolation:isolate;perspective:1100px}
+.hero-art::before,.hero-art::after{content:"";position:absolute;pointer-events:none;border-radius:50%;z-index:-1}
+.hero-art::before{width:390px;height:390px;border:1px solid #aaa0ff22;box-shadow:inset 0 0 55px #8d80ff0c,0 0 55px #8d80ff0c;animation:patronus-orbit 22s linear infinite}
+.hero-art::after{width:250px;height:250px;background:radial-gradient(circle,#7d72e522 0%,#4ca9dc0c 48%,transparent 72%);filter:blur(10px);animation:patronus-breathe 7s ease-in-out infinite}
+.orb{width:370px;height:370px;background:radial-gradient(circle at 35% 30%,#b2a7ff66,transparent 57%),radial-gradient(circle at 70% 70%,#4aa9d644,transparent 50%);filter:blur(9px);animation:patronus-glow 8s ease-in-out infinite}
+.dashboard{transform:rotateY(-7deg) rotateX(3deg) rotateZ(1deg);transform-style:preserve-3d;backface-visibility:hidden;border-color:#ffffff2b;background:linear-gradient(145deg,#202337f5,#10131ff5 70%);box-shadow:0 35px 100px #000a,0 0 0 1px #aaa0ff0b,0 0 75px #7668d52b;animation:patronus-float 8s ease-in-out infinite;transition:box-shadow .35s ease,border-color .35s ease}
+.dashboard:hover{border-color:#b7aaff66;box-shadow:0 42px 110px #000b,0 0 85px #7668d540}
+.dash-tile{position:relative;overflow:hidden;transition:transform .35s ease,border-color .35s ease,background .35s ease;animation:patronus-tile-in .8s both}
+.dash-tile:nth-child(1){animation-delay:.12s}.dash-tile:nth-child(2){animation-delay:.24s}.dash-tile:nth-child(3){animation-delay:.36s}.dash-tile:nth-child(4){animation-delay:.48s}
+.dash-tile::after{content:"";position:absolute;inset:0;transform:translateX(-130%);background:linear-gradient(105deg,transparent 35%,#ffffff0d 50%,transparent 65%);animation:patronus-sheen 8s ease-in-out infinite}
+.dash-tile:hover{transform:translateY(-4px);border-color:#aaa0ff55;background:linear-gradient(140deg,#ffffff12,#ffffff04)}
+.tile-icon{filter:drop-shadow(0 0 12px currentColor)}
+.live{animation:patronus-status 2.4s ease-in-out infinite}
+@keyframes patronus-float{0%,100%{transform:translateY(0) rotateY(-7deg) rotateX(3deg) rotateZ(1deg)}50%{transform:translateY(-11px) rotateY(-4deg) rotateX(1deg) rotateZ(0deg)}}
+@keyframes patronus-orbit{to{transform:rotate(360deg)}}
+@keyframes patronus-breathe{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+@keyframes patronus-glow{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.06);opacity:1}}
+@keyframes patronus-tile-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes patronus-sheen{0%,68%,100%{transform:translateX(-130%)}84%{transform:translateX(130%)}}
+@keyframes patronus-status{0%,100%{opacity:1}50%{opacity:.62}}
+@media(max-width:560px){.hero-art::before{width:285px;height:285px}.orb{width:285px;height:285px}.dashboard{transform:none;animation:patronus-mobile-float 8s ease-in-out infinite}}
+@keyframes patronus-mobile-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.hero-art::before,.hero-art::after,.orb,.dashboard,.dash-tile,.dash-tile::after,.live{animation:none!important;transition:none!important}.dashboard{transform:none}.dash-tile{opacity:1}}
+
 </style>
 </head>
 <body>
