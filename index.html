@@ -1625,19 +1625,29 @@ img { max-width: 100%; }
 }
 
 .portal-app .tile-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 5px;
+  border-radius: 10px;
   border: 1px solid var(--line);
-  background: var(--surface);
-  font-size: 16px;
+  background: #000000;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
-.portal-app .tile-icon.green { color: var(--design); }
-.portal-app .tile-icon.blue { color: var(--photo); }
-.portal-app .tile-icon.red { color: var(--pdf); }
+.portal-app .tile-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.portal-app.enabled .tile-icon.green { border-color: rgba(76, 224, 122, 0.42); }
+.portal-app.enabled .tile-icon.blue { border-color: rgba(63, 160, 255, 0.42); }
+.portal-app.enabled .tile-icon.red { border-color: rgba(242, 72, 85, 0.42); }
 
 .portal-app strong {
   display: block;
@@ -1720,6 +1730,45 @@ img { max-width: 100%; }
 .portal-license:last-child { border-bottom: 0; }
 .portal-license-main { min-width: 0; }
 .portal-license-main b { display: block; margin-bottom: 4px; overflow-wrap: anywhere; }
+
+.portal-license-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.portal-license-head b {
+  margin-bottom: 0;
+}
+
+.portal-license-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.portal-license-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #000000;
+  border: 1px solid var(--line);
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.portal-license-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
 
 .portal-license-key {
   font-family: var(--font-mono);
@@ -2455,14 +2504,14 @@ img { max-width: 100%; }
         <button
           type="button"
           class="editorial-card tall"
-          data-lightbox-src="/src/assets/images/showcase_identity_craft_1797674438323.jpg"
+          data-lightbox-src="/src/assets/images/patronus_identity_craft_1797704495432.jpg"
           data-lightbox-title="01. Identity &amp; Layout Systems"
           data-lightbox-desc="Turning sharp geometric ideas into lasting physical and digital publications with Patronus Design."
           data-lightbox-tab="design"
         >
           <img
-            src="/src/assets/images/showcase_identity_craft_1797674438323.jpg"
-            alt="Silver foil blind-debossed geometric brand mark on black cotton paper"
+            src="/src/assets/images/patronus_identity_craft_1797704495432.jpg"
+            alt="Silver foil blind-debossed Patronus shield emblem on black cotton paper"
             loading="lazy"
             referrerpolicy="no-referrer"
           >
@@ -3468,17 +3517,35 @@ function activeApps(licenses) {
   return enabled;
 }
 
+function appIconSrc(code) {
+  return ({
+    designcraft: "/assets/logos/designcraft-shield.png",
+    photocraft: "/assets/logos/photocraft-shield.png",
+    pdfcraft: "/assets/logos/pdfcraft-shield.png"
+  })[code] || "/assets/logos/patronus-silver-shield.png";
+}
+
+function renderLicenseIcons(license) {
+  const codes = license.product_code === "singular" && license.app_code
+    ? [license.app_code]
+    : ["designcraft", "photocraft", "pdfcraft"];
+  return '<span class="portal-license-icons">' + codes.map((code) =>
+    '<span class="portal-license-icon" title="' + escapeHtml(appName(code)) + '">' +
+    '<img src="' + appIconSrc(code) + '" alt="' + escapeHtml(appName(code)) + '" loading="lazy" referrerpolicy="no-referrer"></span>'
+  ).join("") + '</span>';
+}
+
 function renderAppAccess(licenses) {
   const enabled = activeApps(licenses);
   const apps = [
-    ["designcraft", "Patronus Design", "Vector & identity tools", "green"],
-    ["photocraft", "Patronus Photo", "Image & colour tools", "blue"],
-    ["pdfcraft", "Patronus PDF", "Editorial & documents", "red"]
+    ["designcraft", "Patronus Design", "Page layout & publishing", "green"],
+    ["photocraft", "Patronus Photo", "Image & colour editing", "blue"],
+    ["pdfcraft", "Patronus PDF", "PDF workbench & forms", "red"]
   ];
   byId("portal-app-access").innerHTML = apps.map(([code, name, description, color]) => {
     const allowed = enabled.has(code);
     return '<div class="portal-app ' + (allowed ? "enabled" : "") + '">' +
-      '<span class="tile-icon ' + color + '">' + (code === "designcraft" ? "◇" : code === "photocraft" ? "◉" : "▤") + '</span>' +
+      '<span class="tile-icon ' + color + '"><img src="' + appIconSrc(code) + '" alt="' + escapeHtml(name) + ' icon" loading="lazy" referrerpolicy="no-referrer"></span>' +
       '<strong>' + name + '</strong><small>' + description + '</small>' +
       '<span class="portal-app-status">' + (allowed ? "ACTIVE ACCESS" : "NOT INCLUDED") + '</span></div>';
   }).join("");
@@ -3491,7 +3558,8 @@ function renderOwnLicenses(licenses) {
   }
   byId("portal-own-licenses").innerHTML = licenses.map((license) => {
     const detail = license.product_code === "singular" ? "Includes " + appName(license.app_code) : "Includes all three Patronus apps";
-    return '<div class="portal-license"><div class="portal-license-main"><b>' + escapeHtml(productName(license.product_code)) + '</b>' +
+    return '<div class="portal-license"><div class="portal-license-main">' +
+      '<div class="portal-license-head">' + renderLicenseIcons(license) + '<b>' + escapeHtml(productName(license.product_code)) + '</b></div>' +
       '<span class="portal-license-key">' + escapeHtml(license.license_key || "Licence key not generated") + '</span><div class="portal-muted portal-small" style="margin-top:4px">' + escapeHtml(detail) + '</div></div>' +
       '<span class="portal-status ' + escapeHtml(license.status) + '">' + escapeHtml(license.status.toUpperCase()) + '</span></div>';
   }).join("");
@@ -3552,8 +3620,9 @@ function renderAdminLicenses(licenses) {
   byId("portal-admin-licenses").innerHTML = licenses.length ? licenses.map((license) => {
     const target = adminCustomers.find((customer) => customer.user_id === license.user_id);
     const customerLabel = target ? (target.full_name || target.email || target.user_id) : license.user_id;
-    return '<div class="portal-admin-license"><div><b>' + escapeHtml(productName(license.product_code)) +
-      ' · ' + escapeHtml(license.app_code ? appName(license.app_code) : "All apps") + '</b>' +
+    return '<div class="portal-admin-license"><div><div class="portal-license-head">' + renderLicenseIcons(license) +
+      '<b>' + escapeHtml(productName(license.product_code)) +
+      ' · ' + escapeHtml(license.app_code ? appName(license.app_code) : "All apps") + '</b></div>' +
       '<small>' + escapeHtml(customerLabel) + ' · ' + escapeHtml(license.license_key || "No key") +
       '</small><div style="margin-top:6px"><span class="portal-status ' + escapeHtml(license.status) + '">' + escapeHtml(license.status.toUpperCase()) + '</span></div></div>' +
       '<div class="portal-license-actions"><select aria-label="New licence status" data-status-for="' + escapeHtml(license.id) + '">' +
