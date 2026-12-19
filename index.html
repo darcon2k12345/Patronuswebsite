@@ -8,6 +8,10 @@
 <meta property="og:title" content="Patronus — Creative Systems">
 <meta property="og:description" content="Patronus — one creative ecosystem for design, photography and publishing. Patronus Design, Patronus Photo, and Patronus PDF.">
 <title>Patronus — Creative Systems</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/logos/patronus-favicon-180.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logos/patronus-favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -114,22 +118,25 @@ img { max-width: 100%; }
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   overflow: hidden;
   background: #000;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
 }
 
 .brand-mark img {
-  width: 44px;
-  height: 44px;
-  object-fit: cover;
-  object-position: center 36%;
-  mix-blend-mode: lighten;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center center;
 }
 
 .navlinks {
@@ -668,80 +675,237 @@ img { max-width: 100%; }
   transform: scale(1.05);
 }
 
-/* Official Brand Marks Museum Plate */
-.brand-archive {
+/* Suite Advantage — Speed & Future Apps Included */
+.suite-advantage {
   grid-column: span 7;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface-obsidian);
-  padding: 32px;
+  background:
+    radial-gradient(ellipse 72% 58% at 90% 0%, rgba(76, 224, 122, 0.075), transparent 62%),
+    radial-gradient(ellipse 65% 50% at 10% 100%, rgba(63, 160, 255, 0.055), transparent 60%),
+    var(--surface);
+  padding: 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
+  position: relative;
+  overflow: hidden;
 }
 
-.brand-archive-top h3 {
+.advantage-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.advantage-top h3 {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 600;
-  letter-spacing: -0.025em;
-  margin: 8px 0 6px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 4px 0 6px;
 }
 
-.brand-archive-top p {
+.advantage-top p {
   margin: 0;
   color: var(--ink-secondary);
   font-size: 14px;
+  line-height: 1.6;
   max-width: 48ch;
 }
 
-.brand-marks-grid {
-  display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
-  gap: 16px;
-  align-items: stretch;
+.speed-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  flex-shrink: 0;
 }
 
-.mark-frame {
-  position: relative;
+.speed-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.speed-tab:hover { color: var(--ink); }
+
+.speed-tab[aria-selected="true"] {
+  background: var(--surface-elevated);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.speed-panel {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: #000000;
-  padding: 18px;
+  background: var(--surface-obsidian);
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+
+.speed-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.speed-row-head {
+  display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  text-align: left;
-  transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+  gap: 12px;
+  font-size: 13px;
 }
 
-.mark-frame:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-2px);
+.speed-row-head strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
-.mark-frame img {
-  width: 100%;
-  height: 170px;
-  object-fit: contain;
-  display: block;
-  mix-blend-mode: lighten;
+.speed-row-head span {
+  font-size: 12px;
+  color: var(--ink-secondary);
 }
 
-.mark-frame-meta {
-  margin-top: 14px;
+.speed-row.muted .speed-row-head strong {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.speed-row.muted .speed-row-head span {
+  color: var(--ink-muted);
+}
+
+.speed-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.speed-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left center;
+  transition: transform 340ms var(--ease);
+}
+
+.speed-fill.patronus {
+  background: linear-gradient(90deg, #4ce07a 0%, #86efac 55%, #f5f6f8 100%);
+  transform: scaleX(0.18);
+}
+
+.speed-fill.legacy {
+  background: linear-gradient(90deg, rgba(156, 163, 180, 0.28) 0%, rgba(156, 163, 180, 0.45) 100%);
+  transform: scaleX(0.92);
+}
+
+.speed-note {
+  margin: 2px 0 0;
   padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.future-apps-row {
+  padding-top: 20px;
   border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 12.5px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.future-apps-copy {
+  flex: 1 1 260px;
+}
+
+.future-apps-copy h4 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 5px;
+  color: var(--ink);
+}
+
+.future-apps-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
   color: var(--ink-secondary);
 }
 
-.mark-frame-meta strong { color: var(--ink); font-weight: 600; }
+.future-apps-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.suite-emblem-rail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.suite-mini-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #000000;
+  border: 1px solid var(--line);
+  padding: 5px;
+  display: grid;
+  place-items: center;
+}
+
+.suite-mini-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.suite-mini-badge.future-slot {
+  width: auto;
+  padding: 0 12px;
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 
 /* =========================================================
    STUDIO SECTION — Real Application Showcase
@@ -1230,6 +1394,10 @@ img { max-width: 100%; }
   margin-top: 22px;
   font-size: 12.5px;
   color: var(--ink-muted);
+}
+
+.plan-notice:empty {
+  display: none;
 }
 
 /* Account & Access Portal (Supabase Customer & Admin Portal) */
@@ -1836,7 +2004,7 @@ img { max-width: 100%; }
   .capability-cell:nth-child(4) { border-top: 1px solid var(--line); }
   .engine-plate.span-7,
   .engine-plate.span-5,
-  .brand-archive { grid-column: span 12; }
+  .suite-advantage { grid-column: span 12; }
   .app-showcase-body { grid-template-columns: 1fr; }
   .app-rail { border-right: 0; border-bottom: 1px solid var(--line); }
   .screen-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1874,7 +2042,7 @@ img { max-width: 100%; }
   .section-header { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
   .engine-plate-wide { grid-template-columns: 1fr; }
   .engine-visual { border-left: 0; border-top: 1px solid var(--line); }
-  .brand-marks-grid { grid-template-columns: 1fr; }
+  .future-apps-visual { align-items: flex-start; }
 }
 
 @media (max-width: 580px) {
@@ -1885,6 +2053,7 @@ img { max-width: 100%; }
   .capability-strip { grid-template-columns: 1fr; }
   .capability-cell { border-right: 0; padding: 20px 0; border-top: 1px solid var(--line); }
   .capability-cell:first-child { border-top: 0; }
+  .suite-advantage { padding: 20px; }
   .screen-selector { grid-template-columns: 1fr; }
   .editorial-grid { grid-template-columns: 1fr; }
   .editorial-card.wide { grid-column: auto; }
@@ -1910,7 +2079,7 @@ img { max-width: 100%; }
   <div class="wrap nav">
     <a href="#home" class="brand" aria-label="Patronus home">
       <span class="brand-mark">
-        <img src="/assets/logos/patronus-master-emblem.jpg" alt="Patronus silver shield" referrerpolicy="no-referrer">
+        <img src="/assets/logos/patronus-silver-shield.png" alt="Patronus silver shield" referrerpolicy="no-referrer">
       </span>
       <span>PATRONUS</span>
     </a>
@@ -2116,54 +2285,69 @@ img { max-width: 100%; }
           </div>
         </article>
 
-        <!-- Official Brand Marks Museum Plate -->
-        <div class="brand-archive" id="official-brand">
-          <div class="brand-archive-top">
+        <!-- Patronus Suite Advantage — Native Speed & Included Future Apps -->
+        <div class="suite-advantage" id="suite-advantage">
+          <div class="advantage-top">
             <div>
-              <div class="kicker" style="margin-bottom:6px">Official Brand Archive</div>
-              <h3>The Patronus marks.</h3>
-              <p>The brushed silver master shield and the three metallic application emblems anchor the entire visual system. Select any mark to inspect in full detail.</p>
+              <div class="kicker" style="margin-bottom:4px">Built to Outpace Legacy Suites</div>
+              <h3>Faster by architecture. <span class="silver-ink">Expanding by default.</span></h3>
+              <p>Compiled in pure native Rust with zero background bloat—delivering faster launches and smoother canvases than heavyweight creative suites.</p>
+            </div>
+
+            <div class="speed-tabs" role="tablist" aria-label="Compare Patronus speed">
+              <button type="button" class="speed-tab" role="tab" aria-selected="true" data-speed="launch">App Launch</button>
+              <button type="button" class="speed-tab" role="tab" aria-selected="false" data-speed="canvas">Heavy Files</button>
+              <button type="button" class="speed-tab" role="tab" aria-selected="false" data-speed="memory">Memory Load</button>
             </div>
           </div>
 
-          <div class="brand-marks-grid">
-            <button
-              type="button"
-              class="mark-frame"
-              data-lightbox-src="/assets/logos/patronus-master-emblem.jpg"
-              data-lightbox-title="Patronus Master Identity"
-              data-lightbox-desc="Official brushed silver shield emblem and wordmark on obsidian."
-            >
-              <img
-                src="/assets/logos/patronus-master-emblem.jpg"
-                alt="Official silver Patronus shield and wordmark"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              >
-              <div class="mark-frame-meta">
-                <strong>Master Emblem</strong>
-                <span>Inspect ↗</span>
+          <div class="speed-panel" aria-live="polite">
+            <div class="speed-row">
+              <div class="speed-row-head">
+                <strong>Patronus Native Rust Engine</strong>
+                <span id="speed-patronus-label">Instant cold start · No splash-screen wait</span>
               </div>
-            </button>
+              <div class="speed-track">
+                <div class="speed-fill patronus" id="speed-fill-patronus"></div>
+              </div>
+            </div>
 
-            <button
-              type="button"
-              class="mark-frame"
-              data-lightbox-src="/assets/logos/patronus-app-identities.jpg"
-              data-lightbox-title="Patronus Application Suite"
-              data-lightbox-desc="Official crimson Patronus PDF, emerald Patronus Design, and cobalt Patronus Photo lockups."
-            >
-              <img
-                src="/assets/logos/patronus-app-identities.jpg"
-                alt="Official Patronus PDF, Patronus Design, and Patronus Photo application emblems"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              >
-              <div class="mark-frame-meta">
-                <strong>Suite Identities</strong>
-                <span>Inspect ↗</span>
+            <div class="speed-row muted">
+              <div class="speed-row-head">
+                <strong>Legacy Creative Suites</strong>
+                <span id="speed-legacy-label">Multi-second boot · Heavy runtime &amp; updaters</span>
               </div>
-            </button>
+              <div class="speed-track">
+                <div class="speed-fill legacy" id="speed-fill-legacy"></div>
+              </div>
+            </div>
+
+            <p class="speed-note" id="speed-note">
+              Every Patronus application compiles directly to native machine code—eliminating sluggish runtimes, background helper daemons, and launch delays.
+            </p>
+          </div>
+
+          <div class="future-apps-row">
+            <div class="future-apps-copy">
+              <h4>New creative apps included for Suite subscribers.</h4>
+              <p>Your Patronus Creative Suite subscription unlocks Design, Photo, PDF, and every new creative application we release—automatically included at no extra cost.</p>
+            </div>
+
+            <div class="future-apps-visual">
+              <div class="suite-emblem-rail" aria-label="Included and upcoming Patronus apps">
+                <span class="suite-mini-badge" title="Patronus Design">
+                  <img src="/assets/logos/designcraft-shield.png" alt="Patronus Design" loading="lazy" referrerpolicy="no-referrer">
+                </span>
+                <span class="suite-mini-badge" title="Patronus Photo">
+                  <img src="/assets/logos/photocraft-shield.png" alt="Patronus Photo" loading="lazy" referrerpolicy="no-referrer">
+                </span>
+                <span class="suite-mini-badge" title="Patronus PDF">
+                  <img src="/assets/logos/pdfcraft-shield.png" alt="Patronus PDF" loading="lazy" referrerpolicy="no-referrer">
+                </span>
+                <span class="suite-mini-badge future-slot">+ New Apps</span>
+              </div>
+              <a class="btn btn-sm" href="#pricing">View Creative Suite Plan →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -2177,7 +2361,7 @@ img { max-width: 100%; }
         <div class="section-header-copy">
           <div class="kicker">Inside the Applications</div>
           <h2 class="section-title">Step inside the <span class="silver-ink">Patronus studio.</span></h2>
-          <p class="section-lead">Real captures directly from the Patronus Design, Patronus Photo, and Patronus PDF repositories. Switch between apps and screens below, or click any frame to inspect at full resolution.</p>
+          <p class="section-lead">Real captures directly from the Patronus Design, Patronus Photo, and Patronus PDF desktop applications. Switch between apps and screens below, or click any frame to inspect at full resolution.</p>
         </div>
       </div>
 
@@ -2219,9 +2403,6 @@ img { max-width: 100%; }
 
             <div class="app-rail-footer">
               <div class="app-platforms" id="rail-platforms">macOS · Windows · Linux · WebAssembly</div>
-              <a class="btn btn-sm" id="rail-repo-link" href="https://github.com/darcon2k12345/designcraft" target="_blank" rel="noopener noreferrer">
-                View Patronus Design on GitHub ↗
-              </a>
             </div>
           </div>
 
@@ -2431,7 +2612,7 @@ img { max-width: 100%; }
         </article>
       </div>
 
-      <p class="plan-notice" id="pricing-checkout-message" role="status" aria-live="polite">Test mode only: checkout uses Stripe test payments and no real money is charged. Enterprise checkout will open when its administration features are ready.</p>
+      <p class="plan-notice" id="pricing-checkout-message" role="status" aria-live="polite"></p>
     </div>
   </section>
 </main>
@@ -2593,9 +2774,11 @@ img { max-width: 100%; }
       <span>© <span id="year"></span> Patronus Creative Systems</span>
     </div>
     <div class="footer-links">
-      <a href="https://github.com/darcon2k12345/designcraft" target="_blank" rel="noopener noreferrer">Patronus Design GitHub ↗</a>
-      <a href="https://github.com/darcon2k12345/photocraft" target="_blank" rel="noopener noreferrer">Patronus Photo GitHub ↗</a>
-      <a href="https://github.com/darcon2k12345/pdfcraft" target="_blank" rel="noopener noreferrer">Patronus PDF GitHub ↗</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#studio">Studio</a>
+      <a href="#gallery">Showcase</a>
+      <a href="#pricing">Plans</a>
+      <a href="#account">Account</a>
     </div>
   </div>
 </footer>
@@ -2729,7 +2912,7 @@ img { max-width: 100%; }
   });
 
   /* =========================================================
-     REAL APPLICATION SHOWCASE DATA (FROM GITHUB REPOS)
+     REAL APPLICATION SHOWCASE DATA
      ========================================================= */
   const appShowcaseData = {
     design: {
@@ -2737,11 +2920,9 @@ img { max-width: 100%; }
       toneClass: 'tone-design',
       caption: 'Page Layout & Publishing',
       sub: 'Pure Rust · Desktop Publishing Studio',
-      desc: 'A fast, open-source desktop publishing and page layout studio built in pure Rust — engineered for editorial grids, linked text frames, paragraph composition, and press-ready PDF spreads.',
+      desc: 'A fast, modern desktop publishing and page layout studio built in pure Rust — engineered for editorial grids, linked text frames, paragraph composition, and press-ready PDF spreads.',
       icon: '/assets/logos/designcraft-shield.png',
       platforms: 'macOS · Windows · Linux · WebAssembly',
-      repoUrl: 'https://github.com/darcon2k12345/designcraft',
-      repoLabel: 'View Patronus Design on GitHub ↗',
       screens: [
         {
           title: 'Multi-Column Spread Workspace',
@@ -2781,8 +2962,6 @@ img { max-width: 100%; }
       desc: 'A native, clean-room image editing studio rebuilt in pure Rust — featuring non-destructive layers, masks, Curves and Hue/Saturation adjustments, layer styles, vectors, type, and real PSD files.',
       icon: '/assets/logos/photocraft-shield.png',
       platforms: 'macOS · Windows · Linux · FreeBSD · Web',
-      repoUrl: 'https://github.com/darcon2k12345/photocraft',
-      repoLabel: 'View Patronus Photo on GitHub ↗',
       screens: [
         {
           title: 'Curves & Layered Composition',
@@ -2836,8 +3015,6 @@ img { max-width: 100%; }
       desc: 'A fast, modern PDF reader and editor written in Rust from the ground up — read, annotate, organize, combine, split, fill forms, verify OCR, and secure documents with zero telemetry.',
       icon: '/assets/logos/pdfcraft-shield.png',
       platforms: 'macOS · Windows · Linux · FreeBSD · Web',
-      repoUrl: 'https://github.com/darcon2k12345/pdfcraft',
-      repoLabel: 'View Patronus PDF on GitHub ↗',
       screens: [
         {
           title: 'Dark Mode & Threaded Review',
@@ -2911,10 +3088,6 @@ img { max-width: 100%; }
     $('#rail-sub').textContent = app.sub;
     $('#rail-desc').textContent = app.desc;
     $('#rail-platforms').textContent = app.platforms;
-
-    const repoLink = $('#rail-repo-link');
-    repoLink.href = app.repoUrl;
-    repoLink.textContent = app.repoLabel;
 
     // Render thumbnail selector
     const selector = $('#screen-selector');
@@ -3097,6 +3270,57 @@ img { max-width: 100%; }
       openModal('lightbox-modal');
     });
   });
+
+  /* =========================================================
+     SUITE ADVANTAGE — INTERACTIVE SPEED COMPARISON
+     ========================================================= */
+  const speedComparisons = {
+    launch: {
+      patronusLabel: 'Instant cold start · No splash-screen wait',
+      legacyLabel: 'Multi-second boot · Heavy runtime & updaters',
+      patronusScale: 0.18,
+      legacyScale: 0.92,
+      note: 'Every Patronus application compiles directly to native machine code—eliminating sluggish runtimes, background helper daemons, and launch delays.'
+    },
+    canvas: {
+      patronusLabel: 'Fluid pan, zoom & live adjustments',
+      legacyLabel: 'Frame drops on deep layer stacks & spreads',
+      patronusScale: 0.24,
+      legacyScale: 0.89,
+      note: 'Open multi-page editorial spreads, layered PSD compositions, and dense PDF documents with responsive native rendering from the first click.'
+    },
+    memory: {
+      patronusLabel: 'Lean RAM footprint · Run all 3 side by side',
+      legacyLabel: 'Heavy RAM usage & resident cloud services',
+      patronusScale: 0.21,
+      legacyScale: 0.95,
+      note: 'Keep Patronus Design, Photo, and PDF open simultaneously alongside your studio workflow without bogging down your workstation.'
+    }
+  };
+
+  function setSpeedTab(key) {
+    const item = speedComparisons[key];
+    if (!item) return;
+    const pBar = $('#speed-fill-patronus');
+    const lBar = $('#speed-fill-legacy');
+    if (pBar) pBar.style.transform = `scaleX(${item.patronusScale})`;
+    if (lBar) lBar.style.transform = `scaleX(${item.legacyScale})`;
+    const pLabel = $('#speed-patronus-label');
+    const lLabel = $('#speed-legacy-label');
+    const note = $('#speed-note');
+    if (pLabel) pLabel.textContent = item.patronusLabel;
+    if (lLabel) lLabel.textContent = item.legacyLabel;
+    if (note) note.textContent = item.note;
+    $$('.speed-tab').forEach((btn) => {
+      btn.setAttribute('aria-selected', String(btn.dataset.speed === key));
+    });
+  }
+
+  $$('.speed-tab').forEach((btn) => {
+    btn.addEventListener('click', () => setSpeedTab(btn.dataset.speed));
+  });
+
+  setSpeedTab('launch');
 
   lightboxAction.addEventListener('click', () => {
     if (!lightboxTargetTab) return;
