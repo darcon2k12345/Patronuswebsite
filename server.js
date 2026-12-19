@@ -15,6 +15,14 @@ app.get('/', (_req, res) => {
   res.sendFile(ENTRY_HTML);
 });
 
+app.get('/privacy', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'privacy.html'));
+});
+
+app.get('/terms', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'terms.html'));
+});
+
 app.get('*', (_req, res) => {
   res.sendFile(ENTRY_HTML);
 });

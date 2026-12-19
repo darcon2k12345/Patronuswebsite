@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06070a">
+<meta name="description" content="Patronus Limited Terms and Conditions governing access to and use of Patronus Design, Patronus Photo, and Patronus PDF.">
+<meta property="og:title" content="Terms and Conditions — Patronus Limited">
+<meta property="og:description" content="Patronus Limited Terms and Conditions governing access to and use of Patronus Design, Patronus Photo, and Patronus PDF.">
+<title>Terms and Conditions — Patronus Limited</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/logos/patronus-favicon-180.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logos/patronus-favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06070a;
+  --surface: #0d0f15;
+  --surface-elevated: #131620;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --ink: #f5f6f8;
+  --ink-secondary: #b4bac8;
+  --ink-muted: #7f8699;
+  --accent-white: #f5f6f8;
+  --accent-white-ink: #06070a;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -12%, rgba(215, 224, 245, 0.07), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 240px 100%;
+  background-position: top center, center top;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.72;
+  letter-spacing: 0.008em;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Top Bar — 3-Zone Contract */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(6, 7, 10, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand:hover { text-decoration: none; }
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navlinks a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 180ms var(--ease);
+}
+
+.navlinks a:hover,
+.navlinks a.active {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.32);
+  text-decoration: none;
+}
+
+/* Page Header */
+.legal-hero {
+  padding: 64px 0 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-kicker {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.legal-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.silver-ink {
+  background: linear-gradient(180deg, #ffffff 15%, #9da6b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.legal-meta {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.policy-jump {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.policy-jump a {
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.policy-jump a:hover,
+.policy-jump a.active {
+  background: var(--surface-elevated);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Editorial Legal Layout */
+.legal-layout {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 56px;
+  padding: 56px 0 96px;
+  align-items: start;
+}
+
+.legal-toc {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding-right: 12px;
+}
+
+.toc-heading {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toc-list a {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  transition: color 160ms var(--ease);
+}
+
+.toc-list a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.legal-content {
+  max-width: 72ch;
+}
+
+.policy-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 0 0 10px;
+}
+
+.policy-date {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.policy-intro p {
+  margin: 0 0 14px;
+  color: var(--ink-secondary);
+}
+
+.policy-section {
+  margin-top: 36px;
+}
+
+.policy-section h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 12px;
+  padding-top: 6px;
+}
+
+.policy-section h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 24px 0 8px;
+}
+
+.policy-section p {
+  margin: 0 0 14px;
+  color: var(--ink-secondary);
+}
+
+.policy-section strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.policy-section ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--ink-secondary);
+}
+
+.policy-section li {
+  margin-bottom: 8px;
+}
+
+.policy-section a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.32);
+}
+
+.policy-section a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.policy-card {
+  margin: 18px 0 20px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.policy-card p {
+  margin: 0 0 6px;
+}
+
+.policy-card p:last-child {
+  margin-bottom: 0;
+}
+
+.policy-table-wrap {
+  margin: 18px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.policy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.policy-table th,
+.policy-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.policy-table th {
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.02);
+  white-space: nowrap;
+}
+
+.policy-table td {
+  color: var(--ink-secondary);
+}
+
+.policy-table td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.policy-table th.num,
+.policy-table td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.policy-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.policy-rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0 24px;
+}
+
+.policy-end {
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 36px 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand strong {
+  font-family: var(--font-display);
+  color: var(--ink);
+  letter-spacing: 0.18em;
+  font-size: 14px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--ink-secondary);
+  transition: color 160ms var(--ease);
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (max-width: 920px) {
+  .legal-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 0 72px;
+  }
+  .legal-toc {
+    position: static;
+    max-height: none;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap { width: min(100% - 32px, 1120px); }
+  .nav { height: 64px; gap: 16px; }
+  .navlinks { display: none; }
+  .legal-hero { padding: 44px 0 28px; }
+  .policy-jump { display: flex; width: 100%; }
+  .policy-jump a { flex: 1; text-align: center; padding: 8px 10px; font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a href="/" class="brand" aria-label="Patronus home">
+      <span class="brand-mark">
+        <img src="/assets/logos/patronus-silver-shield.png" alt="Patronus silver shield" referrerpolicy="no-referrer">
+      </span>
+      <span>PATRONUS</span>
+    </a>
+
+    <nav class="navlinks" aria-label="Legal navigation">
+      <a href="/terms.html" class="active">Terms &amp; Conditions</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/privacy.html#cancellation-policy">Cancellation Policy</a>
+      <a href="mailto:support@patronusuk.com">Support</a>
+    </nav>
+
+    <a href="/" class="btn">← Back to Patronus</a>
+  </div>
+</header>
+
+<main>
+  <section class="legal-hero">
+    <div class="wrap">
+      <div class="legal-kicker">Patronus Limited · Legal &amp; Policies</div>
+      <h1>Terms <span class="silver-ink">&amp; Conditions.</span></h1>
+      <div class="legal-meta">
+        <span>Patronus Limited</span>
+        <span aria-hidden="true">·</span>
+        <span>Company number 06571798</span>
+        <span aria-hidden="true">·</span>
+        <span>Last updated: 19 December 2026</span>
+      </div>
+
+      <div class="policy-jump" role="navigation" aria-label="Legal documents">
+        <a href="/terms.html" class="active">Terms &amp; Conditions</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/privacy.html#cancellation-policy">Cancellation &amp; Refund Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap legal-layout">
+    <aside class="legal-toc" aria-label="Table of contents">
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#tc-1">1. About Patronus</a></li>
+        <li><a href="#tc-2">2. Applications covered by these Terms</a></li>
+        <li><a href="#tc-3">3. Accounts and eligibility</a></li>
+        <li><a href="#tc-4">4. Subscriptions and pricing</a></li>
+        <li><a href="#tc-5">5. Payments and failed payments</a></li>
+        <li><a href="#tc-6">6. Licence and permitted use</a></li>
+        <li><a href="#tc-7">7. Acceptable use</a></li>
+        <li><a href="#tc-8">8. Enforcement, suspension and account closure</a></li>
+        <li><a href="#tc-9">9. Criminal activity and reporting</a></li>
+        <li><a href="#tc-10">10. Software updates and maintenance</a></li>
+        <li><a href="#tc-11">11. Application discontinuation and service changes</a></li>
+        <li><a href="#tc-12">12. Technical requirements and customer responsibilities</a></li>
+        <li><a href="#tc-13">13. Third-party software and services</a></li>
+        <li><a href="#tc-14">14. Technical support</a></li>
+        <li><a href="#tc-15">15. Privacy and personal information</a></li>
+        <li><a href="#tc-16">16. Account closure and deletion</a></li>
+        <li><a href="#tc-17">17. Limitation of liability</a></li>
+        <li><a href="#tc-18">18. Price, refunds and cancellation policy</a></li>
+        <li><a href="#tc-19">19. Changes to these Terms</a></li>
+        <li><a href="#tc-20">20. Electronic communications and notices</a></li>
+        <li><a href="#tc-21">21. Geographic restrictions and legal compliance</a></li>
+        <li><a href="#tc-22">22. Assignment and transfer</a></li>
+        <li><a href="#tc-23">23. Complaints and disputes</a></li>
+        <li><a href="#tc-24">24. Governing law and jurisdiction</a></li>
+        <li><a href="#tc-25">25. Severability</a></li>
+        <li><a href="#tc-26">26. Entire agreement and related documents</a></li>
+        <li><a href="#tc-27">27. Contact details</a></li>
+      </ul>
+    </aside>
+
+    <article class="legal-content" id="terms-and-conditions">
+      <h2 class="policy-title">Patronus Limited — Terms and Conditions</h2>
+      <p class="policy-date"><strong>Last updated:</strong> 19 December 2026</p>
+
+      <div class="policy-intro">
+        <p>These Terms and Conditions govern access to and use of Patronus applications and related services. Please read them carefully before creating an account or purchasing a subscription.</p>
+        <p>By creating an account, purchasing a subscription, installing or using a Patronus application, you agree to these Terms and Conditions.</p>
+        <p>If you do not agree, you must not purchase, install or use the applications.</p>
+      </div>
+
+      <section class="policy-section" id="tc-1">
+        <h2>1. About Patronus</h2>
+        <p>The applications and services covered by these Terms are provided by:</p>
+        <div class="policy-card">
+          <p><strong>Patronus Limited</strong></p>
+          <p>Company number: 06571798</p>
+          <p>Registered office: 12 Windsor Avenue, West Molesey, Surrey, KT8 1PZ, United Kingdom</p>
+          <p>Website: <a href="https://patronusuk.com" target="_blank" rel="noopener noreferrer">https://patronusuk.com</a></p>
+          <p>Email: <a href="mailto:support@patronusuk.com">support@patronusuk.com</a></p>
+        </div>
+        <p>In these Terms, "Patronus", "we", "us" and "our" refer to Patronus Limited.</p>
+        <p>"Customer", "you" and "your" refer to the individual or organisation purchasing or using a Patronus application or service.</p>
+      </section>
+
+      <section class="policy-section" id="tc-2">
+        <h2>2. Applications covered by these Terms</h2>
+        <p>These Terms currently cover:</p>
+        <ul>
+          <li><strong>Patronus Design</strong> (internally known as Designcraft).</li>
+          <li><strong>Patronus Photo</strong> (internally known as Photocraft).</li>
+          <li><strong>Patronus PDF</strong> (internally known as PDFcraft).</li>
+        </ul>
+        <p>These Terms may also apply to additional applications and services released under the Patronus brand in the future, where those applications or services are expressly made available under these Terms.</p>
+        <p>The inclusion of future applications within these Terms does not mean that they are automatically included in any existing subscription. Their availability, features, pricing and subscription arrangements will be communicated separately.</p>
+      </section>
+
+      <section class="policy-section" id="tc-3">
+        <h2>3. Accounts and eligibility</h2>
+        <p>3.1. You must be at least 18 years old to create an account or purchase a subscription.</p>
+        <p>3.2. You must provide accurate and complete registration information, including your name and email address.</p>
+        <p>3.3. You are responsible for keeping your account information up to date, particularly your registered email address.</p>
+        <p>3.4. You must keep your account login details confidential and must not share your account or login credentials with another person.</p>
+        <p>3.5. You must notify Patronus promptly at <a href="mailto:support@patronusuk.com">support@patronusuk.com</a> if you suspect that someone else has accessed or is using your account without permission.</p>
+        <p>3.6. You are responsible for activity carried out through your account, except where applicable law provides otherwise.</p>
+        <p>3.7. Patronus may carry out reasonable account-security checks where necessary to protect accounts, subscriptions and services.</p>
+        <p>3.8. We may decline an application or refuse to establish or renew an account where we have legitimate reasons, including suspected fraud, payment abuse, serious previous breaches of these Terms or security concerns. We will not exercise these rights unlawfully or discriminatorily.</p>
+      </section>
+
+      <section class="policy-section" id="tc-4">
+        <h2>4. Subscriptions and pricing</h2>
+
+        <h3>4.1. Available subscription plans</h3>
+        <p>The current subscription plans are:</p>
+        <div class="policy-table-wrap">
+          <table class="policy-table">
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th class="num">Monthly instalment</th>
+                <th class="num">Total for initial 12-month term</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Patronus Singular</td>
+                <td class="num">£19.99</td>
+                <td class="num">£239.88</td>
+              </tr>
+              <tr>
+                <td>Patronus Creative Cloud</td>
+                <td class="num">£29.99</td>
+                <td class="num">£359.88</td>
+              </tr>
+              <tr>
+                <td>Patronus Enterprise</td>
+                <td class="num">£39.99</td>
+                <td class="num">£479.88</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Patronus Singular provides access to one application selected by the customer.</p>
+        <p>Patronus Creative Cloud provides access to all three currently available Patronus applications: Patronus Design, Patronus Photo and Patronus PDF.</p>
+        <p>Patronus Enterprise is intended to provide access to all three applications together with additional enterprise administration features. Enterprise subscriptions are currently available by enquiry rather than ordinary online checkout. The actual Enterprise features, pricing and contractual arrangements will be confirmed separately before an Enterprise agreement is entered into.</p>
+        <p>Prices and available plans may change for future purchases.</p>
+
+        <h3>4.2. Annual contract billed monthly</h3>
+        <p>All subscriptions are based on a <strong>12-month contractual commitment</strong>, billed in 12 monthly instalments.</p>
+        <p>The monthly amount is an instalment towards the total cost of the 12-month subscription. It is not a rolling monthly subscription that can ordinarily be ended without further payment after any individual month.</p>
+        <p>Before purchasing, customers will be shown the applicable monthly instalment, the 12-month commitment and the total cost of the initial contractual period.</p>
+        <p>Unless a valid cancellation right or other legal entitlement applies, you remain responsible for the instalments due throughout the agreed 12-month term.</p>
+
+        <h3>4.3. Automatic renewal</h3>
+        <p>At the end of the initial 12-month term, the subscription will automatically renew for a further 12-month term unless automatic renewal has been switched off or the subscription has otherwise been validly cancelled.</p>
+        <p>The same arrangement applies to each subsequent renewal.</p>
+        <p>The applicable renewal price will be communicated in accordance with the information and notice requirements applying to the subscription.</p>
+        <p>Patronus will provide renewal reminders and other subscription information whenever required by applicable law.</p>
+
+        <h3>4.4. Turning off automatic renewal</h3>
+        <p>You may turn off automatic renewal at any time through the Patronus account portal.</p>
+        <p>The online cancellation process will include a clear option to turn off automatic renewal and will not impose unnecessary obstacles.</p>
+        <p>Turning off automatic renewal prevents the subscription from renewing for another 12-month term. It does not, by itself, cancel the current contractual term or remove the obligation to pay instalments remaining under that term.</p>
+        <p>After an online request to turn off automatic renewal, Patronus will send an automated email confirmation within 24 hours. This confirmation will state the subscription's scheduled end date.</p>
+        <p>You may also contact <a href="mailto:support@patronusuk.com">support@patronusuk.com</a> for assistance, but contacting Support will not be a compulsory step where the account portal provides the cancellation facility.</p>
+        <p>Nothing in this section restricts any statutory right to cancel a subscription earlier.</p>
+
+        <h3>4.5. Price changes</h3>
+        <p>Patronus may review its prices to reflect changes in inflation, operating costs, hosting, third-party charges, regulatory or compliance requirements and other legitimate business circumstances.</p>
+        <p>Where Patronus proposes a price increase during an existing 12-month contractual term, we will provide at least 30 days' written notice by email to the registered account email address. The notice will explain the proposed price, the intended effective date, the reason for the increase and how to contact Support.</p>
+        <p>A proposed increase during an existing fixed term will not become payable unless you expressly agree to it or a lawful and fair contractual price-adjustment mechanism applies. If no revised price is agreed, the existing price will continue for the remainder of that contractual term.</p>
+        <p>You may contact Support to discuss a proposed increase. Patronus may, at its discretion, review the proposed increase and offer a reduced amount.</p>
+        <p>Any price change applying to a renewal will be communicated in advance in accordance with applicable law. Your statutory rights, including any applicable right to prevent renewal or cancel, will remain unaffected.</p>
+
+        <h3>4.6. Changing subscription plans</h3>
+        <p>Customers on Patronus Singular may upgrade to Patronus Creative Cloud during an active contractual term.</p>
+        <p>An upgrade takes effect once the customer has confirmed the change. The revised, higher subscription price will apply immediately from the effective date of the upgrade, and the customer will be shown the revised price before confirming.</p>
+        <p>Customers may upgrade more than once during the same contractual term.</p>
+        <p>Downgrades from Patronus Creative Cloud to Patronus Singular are not available during an active 12-month contractual term. Customers may choose Patronus Singular for a subsequent term when their existing term expires, subject to the available plans and prices at that time.</p>
+        <p>Any plan change remains subject to applicable statutory rights.</p>
+
+        <h3>4.7. Subscription transfers</h3>
+        <p>You may contact <a href="mailto:support@patronusuk.com">support@patronusuk.com</a> at any point during your contractual term to request a transfer of your subscription to another person.</p>
+        <p>A transfer is not automatic or guaranteed. It requires approval by Patronus Support, which may refuse a request where it has a legitimate reason to do so.</p>
+        <p>If a transfer is approved:</p>
+        <ul>
+          <li>The proposed recipient must already have a Patronus account.</li>
+          <li>The recipient must actively accept the transfer and agree to these Terms.</li>
+          <li>The recipient must accept responsibility for the remaining contractual period and its associated monthly payment obligations.</li>
+          <li>The existing renewal date and applicable subscription terms will continue unless otherwise agreed in writing.</li>
+          <li>The payment arrangements will be confirmed as part of the transfer process. New payment details are not automatically required in every case.</li>
+          <li>The original account holder will lose access to the transferred subscription once the transfer has been completed.</li>
+        </ul>
+        <p>Subscriptions must not be transferred informally or shared with another person outside this approved process.</p>
+      </section>
+
+      <section class="policy-section" id="tc-5">
+        <h2>5. Payments and failed payments</h2>
+        <p>5.1. Subscription payments are processed through our payment provider, Stripe, or another payment provider notified to you.</p>
+        <p>5.2. You are responsible for providing a valid payment method and ensuring that sufficient funds or credit are available when instalments fall due.</p>
+        <p>5.3. If a payment fails, Patronus may automatically retry the payment. The number, frequency and timing of retries may be determined by Patronus, subject to applicable payment-provider and card-scheme requirements.</p>
+        <p>5.4. If an amount remains unpaid, Patronus may suspend access to some or all Patronus applications associated with the subscription. We may do this without advance notice where permitted by law. We will send an email notification when access has been suspended.</p>
+        <p>5.5. Where an overdue payment is successfully collected, access will normally be restored automatically.</p>
+        <p>5.6. Prolonged non-payment may result in permanent subscription termination and account closure. Patronus is not obliged to provide a final warning before taking this action, where permitted by law.</p>
+        <p>5.7. If an account has been permanently closed because of non-payment, you may contact Support to request reinstatement. Reinstatement is not guaranteed. Patronus may refuse reinstatement, including where an outstanding balance is offered for payment, subject to applicable law.</p>
+        <p>5.8. Serious or repeated payment abuse, fraud or misuse may result in refusal of future applications or subscriptions.</p>
+      </section>
+
+      <section class="policy-section" id="tc-6">
+        <h2>6. Licence and permitted use</h2>
+
+        <h3>6.1. Personal licence</h3>
+        <p>A subscription grants a licence for use by <strong>one named individual only</strong>.</p>
+        <p>The licence is not a shared household, team, department or multi-user licence.</p>
+        <p>Where a company or other organisation purchases a subscription, it must nominate one individual user. The organisation is responsible for ensuring that the nominated individual complies with these Terms.</p>
+        <p>Employees, colleagues and other individuals must not share the nominated user's login details or use the subscription as a shared licence.</p>
+
+        <h3>6.2. Device allowance</h3>
+        <p>The named individual may install or activate the applicable application on up to three devices.</p>
+        <p>The application may only be used on one device at a time under the same subscription.</p>
+        <p>You may deactivate or transfer the licence from one device to another, including when replacing a computer, subject to the available activation and licence-transfer facilities.</p>
+
+        <h3>6.3. Commercial use of created work</h3>
+        <p>You may use work created using Patronus applications for personal or commercial purposes, including work produced for your own business or for paying clients.</p>
+        <p>You retain ownership of the work you create, subject to any rights belonging to third parties in materials you use or incorporate.</p>
+        <p>Your subscription does not give you permission to redistribute, resell or sublicense the Patronus applications themselves.</p>
+
+        <h3>6.4. Use after subscription expiry or termination</h3>
+        <p>After a subscription expires or is terminated, access to the subscription features of the Patronus applications will cease.</p>
+        <p>You may continue to access, open, use, edit or otherwise work with files you previously created using Patronus applications through other compatible software, where supported by that software.</p>
+        <p>Your ownership of your own created work is not affected by the expiry or termination of your subscription.</p>
+
+        <h3>6.5. Restrictions on software use</h3>
+        <p>You must not, except where expressly permitted by law or with our written permission:</p>
+        <ul>
+          <li>Copy, reproduce, modify or redistribute the applications or their software components.</li>
+          <li>Reverse engineer, decompile or disassemble the applications.</li>
+          <li>Attempt to bypass licence verification, activation restrictions or subscription controls.</li>
+          <li>Remove or interfere with technical protection or security measures.</li>
+          <li>Sell, rent, lease, sublicense or commercially redistribute the applications themselves.</li>
+          <li>Use another person's account or allow another person to use your subscription.</li>
+          <li>Attempt to gain unauthorised access to Patronus systems, accounts or services.</li>
+        </ul>
+        <p>Nothing in these Terms excludes rights that cannot legally be restricted, including any mandatory rights relating to interoperability or permitted acts under applicable copyright law.</p>
+      </section>
+
+      <section class="policy-section" id="tc-7">
+        <h2>7. Acceptable use</h2>
+        <p>You must use Patronus applications lawfully and responsibly.</p>
+        <p>You must not use the applications, accounts or related services to:</p>
+        <p>7.1. Create, distribute, introduce or facilitate malware, viruses, ransomware, malicious code or other harmful software.</p>
+        <p>7.2. Carry out unlawful activity, attacks against systems, unauthorised access, security interference or attempts to compromise Patronus applications, infrastructure or services.</p>
+        <p>7.3. Create or distribute content that infringes another person's copyright, trademarks, designs or other intellectual property rights.</p>
+        <p>7.4. Create, distribute or facilitate counterfeit products, forged documents, fraudulent invoices or receipts, fake identification, false credentials or deceptive materials intended to defraud another person.</p>
+        <p>7.5. Impersonate individuals, businesses, public bodies or organisations without authorisation in a way that is unlawful or intended to deceive. This does not prohibit lawful fictional, artistic, parody, satirical or other legitimate uses.</p>
+        <p>7.6. Threaten, harass, intimidate, stalk or abuse another person, or create material intended to facilitate targeted harassment.</p>
+        <p>7.7. Create, possess, distribute or facilitate child sexual abuse material, sexual exploitation of children, grooming, non-consensual intimate imagery or sexually exploitative material involving people who cannot consent.</p>
+        <p>7.8. Create or distribute terrorist propaganda, recruit for terrorist activity, promote terrorist acts or facilitate terrorist activity. This does not prohibit legitimate journalism, education, historical documentation, research or counter-terrorism work that does not encourage or facilitate terrorism.</p>
+        <p>7.9. Engage in unlawful incitement of racial or religious hatred, violent extremism, or violence or persecution against individuals or groups. Lawful political or religious expression, journalism, education, research, historical work, satire and artistic expression are not prohibited merely because of their subject matter.</p>
+        <p>7.10. Use the applications in a way that violates applicable laws, sanctions or regulatory restrictions.</p>
+        <p>Nothing in this section is intended to prohibit lawful discussion, education, journalism, research, fiction, satire or artistic expression merely because it deals with sensitive or controversial subject matter.</p>
+      </section>
+
+      <section class="policy-section" id="tc-8">
+        <h2>8. Enforcement, suspension and account closure</h2>
+        <p>8.1. Patronus may investigate suspected breaches of these Terms where reasonably necessary to protect customers, the public, our systems, our services or our legitimate business interests.</p>
+        <p>8.2. Depending on the circumstances and seriousness of a suspected breach, Patronus may issue a warning, request that a problem is corrected, restrict particular functionality, temporarily suspend access or terminate a subscription or account.</p>
+        <p>8.3. Where a breach is less serious and can reasonably be corrected, Patronus may provide an opportunity to resolve the issue before taking further action.</p>
+        <p>8.4. Patronus may suspend access immediately, without advance notice, where reasonably necessary to address a serious security risk, suspected fraud, unlawful activity, a threat to Patronus or another person, or an attempt to compromise licensing, account security or systems.</p>
+        <p>8.5. Permanent termination may be appropriate for serious or repeated breaches, including fraud, deliberate licence abuse, unauthorised copying or redistribution, serious unlawful use or repeated attempts to compromise security.</p>
+        <p>8.6. Where advance notice is not reasonably practical or could increase the risk of harm, Patronus may notify the customer after taking action, where appropriate.</p>
+        <p>8.7. Customers may contact <a href="mailto:support@patronusuk.com">support@patronusuk.com</a> to challenge a suspension or closure. Patronus may review the circumstances, but reinstatement is not guaranteed.</p>
+        <p>8.8. Patronus may permanently refuse future applications where serious fraud, misuse or repeated breaches justify that decision.</p>
+        <p>8.9. Nothing in this section gives Patronus an unrestricted right to suspend or terminate subscriptions unfairly or to avoid its legal obligations.</p>
+      </section>
+
+      <section class="policy-section" id="tc-9">
+        <h2>9. Criminal activity and reporting</h2>
+        <p>Patronus may report suspected criminal activity to relevant law-enforcement, regulatory or other competent authorities where appropriate or legally required.</p>
+        <p>We may cooperate with lawful investigations and disclose relevant account or other information where disclosure is lawful, necessary and proportionate, or where required by law, a court order or a competent authority.</p>
+        <p>Any disclosure of personal information will be handled in accordance with applicable data protection law and our <a href="/privacy.html">Privacy Policy</a>.</p>
+      </section>
+
+      <section class="policy-section" id="tc-10">
+        <h2>10. Software updates and maintenance</h2>
+        <p>10.1. Patronus may make software updates available through the Patronus launcher.</p>
+        <p>10.2. Customers may choose when to install available updates. Updates are not described as automatically installing simply because they have been released.</p>
+        <p>10.3. Updates may include security patches, bug fixes, performance improvements, new features, changes to existing functionality and compatibility improvements.</p>
+        <p>10.4. Older versions may remain usable after a newer update becomes available. However, Patronus does not guarantee that every older version will remain compatible with future operating systems, hardware or third-party software.</p>
+        <p>10.5. Patronus may require an update where reasonably necessary to address a serious security vulnerability, maintain essential compatibility, protect the applications or comply with legal requirements.</p>
+        <p>10.6. Patronus may cease providing technical support or updates for older versions, unsupported operating systems or unsupported hardware configurations. We do not guarantee indefinite support for every version.</p>
+        <p>10.7. Patronus may carry out planned or emergency maintenance, security updates, technical work and service improvements. Where practical, we will seek to minimise disruption and provide notice.</p>
+        <p>10.8. Patronus may modify, replace or retire individual features where reasonably necessary. We will not rely on this provision to remove functionality in a way that unlawfully deprives a customer of rights or remedies.</p>
+      </section>
+
+      <section class="policy-section" id="tc-11">
+        <h2>11. Application discontinuation and service changes</h2>
+        <p>11.1. Patronus may discontinue an application where maintaining or operating it becomes commercially, technically, legally or operationally impractical.</p>
+        <p>11.2. Where reasonably practical, Patronus will provide notice of a planned discontinuation. We may act sooner where necessary for legal, security or other urgent reasons.</p>
+        <p>11.3. Patronus is not contractually committed to providing a replacement application, alternative product or substitute service following discontinuation. Any replacement or alternative would be offered at Patronus's discretion and subject to its own terms.</p>
+        <p>11.4. Nothing in this section removes any statutory cancellation, refund or other remedy that a customer may be entitled to under applicable law.</p>
+        <p>11.5. Patronus may change its website, branding, logos, application names, visual designs and presentation from time to time.</p>
+      </section>
+
+      <section class="policy-section" id="tc-12">
+        <h2>12. Technical requirements and customer responsibilities</h2>
+        <p>12.1. You are responsible for ensuring that your computer, operating system and hardware meet the published minimum system requirements for the application you intend to use.</p>
+        <p>12.2. Patronus does not guarantee that applications will operate correctly on unsupported, outdated or incompatible hardware, operating systems, drivers or third-party software.</p>
+        <p>12.3. To the extent permitted by law, Patronus is not responsible for problems caused by a customer's failure to meet published technical requirements or by unsupported configurations.</p>
+        <p>12.4. Customers are responsible for maintaining suitable backups of their files and important data.</p>
+        <p>12.5. Patronus applications process customer files locally on the customer's device. Patronus does not provide routine project-file hosting or cloud storage for those files.</p>
+        <p>12.6. Patronus cannot guarantee recovery of files lost, deleted or corrupted through device failure, local storage problems, user error, third-party software or other circumstances outside our control.</p>
+        <p>12.7. Nothing in this section excludes liability where the law does not permit it, including applicable liability relating to damage caused by faulty digital content.</p>
+      </section>
+
+      <section class="policy-section" id="tc-13">
+        <h2>13. Third-party software and services</h2>
+        <p>13.1. Patronus applications may use or interact with third-party software, libraries, drivers, platforms or services.</p>
+        <p>13.2. Such third-party components may be subject to their own licence terms, conditions and privacy arrangements.</p>
+        <p>13.3. You must comply with any applicable third-party licence terms when using those components.</p>
+        <p>13.4. Patronus does not control third-party products or services and, to the extent permitted by law, is not responsible for their independent availability, performance, changes, failures or compatibility.</p>
+        <p>13.5. Nothing in this section removes responsibility that Patronus has under applicable law for its own acts or omissions.</p>
+      </section>
+
+      <section class="policy-section" id="tc-14">
+        <h2>14. Technical support</h2>
+        <p>14.1. Patronus provides technical support by email at:</p>
+        <p><strong><a href="mailto:support@patronusuk.com">support@patronusuk.com</a></strong></p>
+        <p>14.2. Support may cover installation, activation, licence verification, software errors, technical faults, subscription issues, account matters and temporary service interruptions.</p>
+        <p>14.3. Response times may vary depending on the nature, complexity and volume of support requests. Unless expressly agreed otherwise, Patronus does not guarantee a particular response or resolution time.</p>
+        <p>14.4. Patronus may change its support procedures, processes and response arrangements from time to time. The published support email address will remain available unless changed with appropriate notice.</p>
+        <p>14.5. Customers should provide relevant information when reporting a problem, such as error messages, screenshots and a description of the issue where available.</p>
+        <p>14.6. Customers must not send passwords, full payment-card details, security credentials or other sensitive authentication information to Support.</p>
+      </section>
+
+      <section class="policy-section" id="tc-15">
+        <h2>15. Privacy and personal information</h2>
+        <p>15.1. Patronus processes personal information in accordance with its <a href="/privacy.html">Privacy Policy</a>.</p>
+        <p>15.2. The Privacy Policy explains what information Patronus collects, how it is used, the service providers involved, how long information may be retained and how customers may exercise their data protection rights.</p>
+        <p>15.3. Patronus currently uses third-party providers for relevant services, including Supabase for licence verification and account-related services, Stripe for payment processing, Zoho for invoicing and accounting, and Netlify for website hosting and analytics.</p>
+        <p>15.4. Customer project files are processed locally by Patronus applications and are not routinely uploaded to or stored on Patronus servers.</p>
+        <p>15.5. Questions or requests concerning personal information may be sent to <a href="mailto:support@patronusuk.com">support@patronusuk.com</a>.</p>
+        <p>15.6. The Privacy Policy forms part of the documents that should be read alongside these Terms.</p>
+      </section>
+
+      <section class="policy-section" id="tc-16">
+        <h2>16. Account closure and deletion</h2>
+        <p>16.1. You may request closure of your Patronus account at any time.</p>
+        <p>16.2. Closing your account does not automatically cancel an active subscription or release you from the remaining payment obligations of an agreed 12-month contractual term.</p>
+        <p>16.3. Any applicable statutory cancellation rights or other legal entitlements remain unaffected.</p>
+        <p>16.4. After an account is closed or becomes inactive, Patronus may delete the account and associated personal information where appropriate.</p>
+        <p>16.5. Patronus may retain information where necessary for legal, tax, accounting, fraud-prevention, dispute-resolution or legitimate business purposes, in accordance with applicable data protection law and the Privacy Policy.</p>
+      </section>
+
+      <section class="policy-section" id="tc-17">
+        <h2>17. Limitation of liability</h2>
+        <p>This section is subject to the mandatory rights and protections that apply to customers under applicable law.</p>
+
+        <h3>17.1. Matters that cannot be excluded</h3>
+        <p>Nothing in these Terms excludes or limits liability where it would be unlawful to do so.</p>
+        <p>In particular, nothing excludes or limits liability for:</p>
+        <ul>
+          <li>Death or personal injury caused by negligence.</li>
+          <li>Fraud or fraudulent misrepresentation.</li>
+          <li>Any other liability that cannot legally be excluded or limited.</li>
+          <li>Consumer rights or remedies that cannot lawfully be restricted.</li>
+        </ul>
+
+        <h3>17.2. Events outside reasonable control</h3>
+        <p>To the extent permitted by law, Patronus is not responsible for delay, interruption or failure caused by circumstances outside our reasonable control.</p>
+        <p>These may include internet or network outages, hosting-provider failures, third-party service interruptions, power failures, cyberattacks, natural disasters, emergencies, industrial disputes or changes in law.</p>
+
+        <h3>17.3. Third-party products and services</h3>
+        <p>To the extent permitted by law, Patronus is not responsible for independent failures, interruptions, defects or changes in third-party software, platforms, hosting providers, payment providers, drivers or services that Patronus does not control.</p>
+
+        <h3>17.4. Indirect and business losses</h3>
+        <p>To the extent permitted by law, Patronus will not be liable for indirect or consequential losses, or for losses such as lost profits, lost revenue, lost business opportunities, lost anticipated savings or loss of business data.</p>
+        <p>This provision does not exclude a remedy that a consumer is legally entitled to recover.</p>
+
+        <h3>17.5. Customer files and backups</h3>
+        <p>Because customer project files are processed locally and are not routinely stored on Patronus servers, customers are responsible for maintaining appropriate backups.</p>
+        <p>To the extent permitted by law, Patronus is not responsible for loss or corruption of locally stored files arising from device failure, local storage failure, user error or circumstances outside Patronus's reasonable control.</p>
+
+        <h3>17.6. Unsupported systems</h3>
+        <p>To the extent permitted by law, Patronus is not responsible for problems caused by unsupported hardware, operating systems, drivers or third-party software, or by a customer's failure to meet published system requirements.</p>
+
+        <h3>17.7. Financial liability cap</h3>
+        <p>To the maximum extent permitted by law, Patronus's total aggregate liability arising out of or in connection with a particular event or series of connected events will not exceed the total amount paid by the customer to Patronus during the 12 months immediately before the event giving rise to the claim.</p>
+        <p>This cap does not apply to liabilities that cannot legally be limited, and it does not remove any consumer statutory rights or remedies.</p>
+
+        <h3>17.8. Reporting problems and cooperation</h3>
+        <p>Customers should notify Patronus of a potential claim or technical problem as soon as reasonably practical after becoming aware of it.</p>
+        <p>Customers should reasonably cooperate with an investigation by providing relevant details, error messages, screenshots or other available evidence.</p>
+        <p>Patronus will not require customers to provide passwords, full payment credentials or sensitive security information as part of this process.</p>
+        <p>Failure to provide information that is unavailable or beyond a customer's reasonable control will not, by itself, remove a statutory right or remedy.</p>
+      </section>
+
+      <section class="policy-section" id="tc-18">
+        <h2>18. Price, refunds and cancellation policy</h2>
+        <p>18.1. The <a href="/privacy.html#cancellation-policy">Cancellation and Refund Policy</a> explains how cancellation requests, cooling-off rights, statutory refunds and discretionary refund requests are handled.</p>
+        <p>18.2. The Cancellation and Refund Policy should be read alongside these Terms and forms part of the overall contractual information provided to customers.</p>
+        <p>18.3. Requests for discretionary refunds may be considered by Patronus on a case-by-case basis. A request does not guarantee approval.</p>
+        <p>18.4. Nothing in these Terms or the Cancellation and Refund Policy removes a customer's statutory cancellation, refund or other legal rights.</p>
+      </section>
+
+      <section class="policy-section" id="tc-19">
+        <h2>19. Changes to these Terms</h2>
+        <p>19.1. Patronus may update these Terms from time to time to reflect changes in law, regulatory requirements, security, technology, applications, features or business operations.</p>
+        <p>19.2. Where a change is material, Patronus will provide notice by email to the registered account email address or through another appropriate communication method. The notice will explain the change and when it is intended to take effect.</p>
+        <p>19.3. Changes will not retrospectively remove rights already acquired by customers or override statutory protections.</p>
+        <p>19.4. Where a proposed change would materially and adversely affect an existing customer's contractual rights or obligations, Patronus will handle the change in accordance with applicable law and any required customer consent or cancellation rights.</p>
+        <p>19.5. Continued use of an application after a change takes effect does not remove any statutory right the customer may have to reject a change or cancel a contract.</p>
+      </section>
+
+      <section class="policy-section" id="tc-20">
+        <h2>20. Electronic communications and notices</h2>
+        <p>20.1. Patronus may send contractual, subscription, payment, security, account and legal notices electronically to the email address registered to the customer's account.</p>
+        <p>20.2. Customers are responsible for keeping that email address accurate and accessible and for checking communications sent to it.</p>
+        <p>20.3. Customers should ensure that messages from Patronus are not incorrectly filtered into spam or junk folders.</p>
+        <p>20.4. Electronic communications will be used where legally permitted. Where the law requires a different form of notice or delivery, Patronus will follow that requirement.</p>
+      </section>
+
+      <section class="policy-section" id="tc-21">
+        <h2>21. Geographic restrictions and legal compliance</h2>
+        <p>21.1. Patronus intends to make its applications and services available internationally, subject to applicable laws and restrictions.</p>
+        <p>21.2. Patronus may restrict or block access from particular countries or regions where required by law, sanctions, payment-provider restrictions or legitimate security concerns.</p>
+        <p>21.3. Customers must not use Patronus applications or services in breach of applicable laws, sanctions or export-control restrictions.</p>
+      </section>
+
+      <section class="policy-section" id="tc-22">
+        <h2>22. Assignment and transfer</h2>
+        <p>22.1. Customers may not assign, transfer or otherwise dispose of their contractual rights or obligations except through the subscription-transfer process set out in section 4.7 or with Patronus's written agreement.</p>
+        <p>22.2. Patronus may transfer or assign its rights and obligations under these Terms as part of a sale, restructuring, reorganisation or transfer of its business or relevant assets, provided that doing so does not unlawfully reduce customer rights or protections.</p>
+      </section>
+
+      <section class="policy-section" id="tc-23">
+        <h2>23. Complaints and disputes</h2>
+        <p>23.1. If you have a complaint or concern about a Patronus application, subscription or service, we encourage you to contact:</p>
+        <p><strong><a href="mailto:support@patronusuk.com">support@patronusuk.com</a></strong></p>
+        <p>23.2. Patronus will seek to address complaints reasonably and may request relevant information to understand the issue.</p>
+        <p>23.3. Customers are encouraged to give Patronus an opportunity to resolve a complaint informally before starting formal proceedings, where appropriate.</p>
+        <p>23.4. This informal process does not restrict a customer's right to bring legal proceedings or exercise any statutory right.</p>
+      </section>
+
+      <section class="policy-section" id="tc-24">
+        <h2>24. Governing law and jurisdiction</h2>
+        <p>24.1. These Terms are governed by the laws of England and Wales, except where mandatory laws in the customer's country of residence require otherwise.</p>
+        <p>24.2. Where a customer is a consumer, nothing in these Terms deprives them of mandatory consumer protections available under the laws of their country of residence.</p>
+        <p>24.3. Consumers may bring proceedings in any court that has jurisdiction under applicable consumer-protection rules. Nothing in these Terms prevents a consumer from relying on mandatory rights to bring proceedings in their home jurisdiction where those rights apply.</p>
+        <p>24.4. Business customers agree that the courts of England and Wales will have jurisdiction over disputes arising from these Terms, subject to any mandatory legal requirements.</p>
+      </section>
+
+      <section class="policy-section" id="tc-25">
+        <h2>25. Severability</h2>
+        <p>If any provision of these Terms is found to be invalid, unlawful or unenforceable, that provision will be treated as modified to the minimum extent necessary to make it valid and enforceable, where legally possible.</p>
+        <p>If it cannot be modified, it will be treated as removed to the extent necessary.</p>
+        <p>The remaining provisions will continue to apply, so far as legally permitted.</p>
+      </section>
+
+      <section class="policy-section" id="tc-26">
+        <h2>26. Entire agreement and related documents</h2>
+        <p>These Terms, together with the Patronus <a href="/privacy.html">Privacy Policy</a> and <a href="/privacy.html#cancellation-policy">Cancellation and Refund Policy</a>, form the contractual documents governing the relevant Patronus applications and services.</p>
+        <p>They should be read together.</p>
+        <p>If there is any conflict between these documents, applicable law and mandatory customer rights will take priority. Any other conflict will be interpreted in a way that gives effect to the documents as a whole, where reasonably possible.</p>
+        <p>Any separate written Enterprise agreement or other specific written agreement may supplement these Terms for the services covered by that agreement.</p>
+      </section>
+
+      <section class="policy-section" id="tc-27">
+        <h2>27. Contact details</h2>
+        <p>For questions about these Terms, subscriptions, accounts, technical support or complaints, please contact:</p>
+        <div class="policy-card">
+          <p><strong>Patronus Limited</strong></p>
+          <p>12 Windsor Avenue</p>
+          <p>West Molesey</p>
+          <p>Surrey</p>
+          <p>KT8 1PZ</p>
+          <p>United Kingdom</p>
+          <p style="margin-top:12px"><strong>Email:</strong> <a href="mailto:support@patronusuk.com">support@patronusuk.com</a></p>
+          <p><strong>Website:</strong> <a href="https://patronusuk.com" target="_blank" rel="noopener noreferrer">https://patronusuk.com</a></p>
+        </div>
+        <hr class="policy-rule">
+        <p class="policy-end">End of Terms and Conditions</p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>PATRONUS</strong>
+      <span aria-hidden="true">·</span>
+      <span>© <span id="year">2026</span> Patronus Limited</span>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/privacy.html#cancellation-policy">Cancellation Policy</a>
+      <a href="mailto:support@patronusuk.com">support@patronusuk.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
