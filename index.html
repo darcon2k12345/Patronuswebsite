@@ -1,0 +1,3525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06070a">
+<meta name="description" content="Patronus — one creative ecosystem for design, photography and publishing. Patronus Design, Patronus Photo, and Patronus PDF.">
+<meta property="og:title" content="Patronus — Creative Systems">
+<meta property="og:description" content="Patronus — one creative ecosystem for design, photography and publishing. Patronus Design, Patronus Photo, and Patronus PDF.">
+<title>Patronus — Creative Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06070a;
+  --surface: #0d0f15;
+  --surface-elevated: #131620;
+  --surface-obsidian: #030406;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --ink: #f5f6f8;
+  --ink-secondary: #9ca3b4;
+  --ink-muted: #6c7385;
+  --accent-white: #f5f6f8;
+  --accent-white-ink: #06070a;
+  --design: #4ce07a;
+  --photo: #3fa0ff;
+  --pdf: #f24855;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -12%, rgba(215, 224, 245, 0.075), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 100% 100%, 240px 100%;
+  background-position: top center, center top;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.008em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { max-width: 100%; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: min(1240px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Top Bar — Strict 3-Zone Contract */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(6, 7, 10, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #000;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.brand-mark img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center 36%;
+  mix-blend-mode: lighten;
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navlinks a {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 0;
+  transition: color 180ms var(--ease);
+}
+
+.navlinks a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease);
+}
+
+.navlinks a:hover,
+.navlinks a:focus-visible {
+  color: var(--ink);
+}
+
+.navlinks a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+}
+
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--accent-white);
+  color: var(--accent-white-ink);
+  border-color: var(--accent-white);
+}
+
+.btn-primary:hover {
+  background: #e2e5ec;
+  border-color: #e2e5ec;
+  color: var(--accent-white-ink);
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--ink-secondary);
+  padding-inline: 12px;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+}
+
+.menu-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+
+/* Section Rhythm & Typography */
+.section {
+  padding: 108px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.section-header-copy { max-width: 680px; }
+
+.kicker {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0;
+  color: var(--ink);
+}
+
+.silver-ink {
+  background: linear-gradient(180deg, #ffffff 15%, #9da6b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-lead {
+  color: var(--ink-secondary);
+  font-size: 15.5px;
+  line-height: 1.7;
+  max-width: 62ch;
+  margin: 16px 0 0;
+}
+
+/* Hero Section */
+.hero-section { padding: 56px 0 0; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 48px;
+  align-items: stretch;
+  min-height: 580px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 0 40px;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.85rem, 5.2vw, 4.65rem);
+  line-height: 0.99;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin: 0;
+  color: var(--ink);
+}
+
+.hero-desc {
+  color: var(--ink-secondary);
+  font-size: 16.5px;
+  line-height: 1.7;
+  max-width: 52ch;
+  margin: 24px 0 0;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+.hero-engines {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.engine-link {
+  color: var(--ink-secondary);
+  font-weight: 500;
+  transition: color 180ms var(--ease);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+}
+
+.engine-link:hover { color: var(--ink); }
+.engine-link[data-engine="design"]:hover { color: var(--design); }
+.engine-link[data-engine="photo"]:hover { color: var(--photo); }
+.engine-link[data-engine="pdf"]:hover { color: var(--pdf); }
+
+/* Hero Visual Carrier */
+.hero-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-obsidian);
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hero-stage-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 600ms var(--ease), filter 400ms var(--ease);
+}
+
+.hero-stage:hover .hero-stage-img { transform: scale(1.025); }
+
+.hero-stage-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  transition: background 320ms var(--ease);
+  background: radial-gradient(circle at 75% 22%, rgba(76, 224, 122, 0.28), transparent 55%);
+}
+
+.hero-stage[data-lens="photo"] .hero-stage-tint {
+  background: radial-gradient(circle at 75% 22%, rgba(63, 160, 255, 0.32), transparent 55%);
+}
+
+.hero-stage[data-lens="pdf"] .hero-stage-tint {
+  background: radial-gradient(circle at 75% 22%, rgba(242, 72, 85, 0.3), transparent 55%);
+}
+
+.hero-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 7, 10, 0.92) 0%, rgba(6, 7, 10, 0.45) 42%, rgba(6, 7, 10, 0.08) 100%);
+  pointer-events: none;
+}
+
+.hero-stage-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hero-lens-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(6, 7, 10, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+.lens-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.lens-tab:hover { color: var(--ink); }
+
+.lens-tab[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+}
+
+.lens-tab[data-lens="design"][aria-selected="true"] { color: var(--design); }
+.lens-tab[data-lens="photo"][aria-selected="true"] { color: var(--photo); }
+.lens-tab[data-lens="pdf"][aria-selected="true"] { color: var(--pdf); }
+
+.hero-lens-info {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-lens-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.hero-lens-text {
+  font-size: 13.5px;
+  color: #c2c8d6;
+  margin: 0;
+  max-width: 38ch;
+}
+
+/* Full-width Architectural Capability Strip below Hero */
+.capability-strip {
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.capability-cell {
+  padding: 26px 24px 28px;
+  border-right: 1px solid var(--line);
+}
+
+.capability-cell:first-child { padding-left: 0; }
+.capability-cell:last-child { border-right: 0; padding-right: 0; }
+
+.capability-value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.capability-label {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+/* Ecosystem Asymmetric Bento */
+.ecosystem-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.engine-plate {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.engine-plate:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.engine-plate.span-7 { grid-column: span 7; }
+.engine-plate.span-5 { grid-column: span 5; }
+
+.engine-plate-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: stretch;
+}
+
+.engine-body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.engine-index {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.tone-design { color: var(--design); }
+.tone-photo { color: var(--photo); }
+.tone-pdf { color: var(--pdf); }
+
+.engine-body h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 10px 0 12px;
+  color: var(--ink);
+}
+
+.engine-body p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+
+.engine-specs {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.engine-visual {
+  background: var(--surface-obsidian);
+  border-left: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.engine-visual-top {
+  background: var(--surface-obsidian);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.engine-visual::before,
+.engine-visual-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.engine-plate[data-accent="design"] .engine-visual::before {
+  background: radial-gradient(circle at 50% 50%, rgba(76, 224, 122, 0.14), transparent 68%);
+}
+
+.engine-plate[data-accent="photo"] .engine-visual-top::before {
+  background: radial-gradient(circle at 18% 50%, rgba(63, 160, 255, 0.16), transparent 60%);
+}
+
+.engine-plate[data-accent="pdf"] .engine-visual-top::before {
+  background: radial-gradient(circle at 18% 50%, rgba(242, 72, 85, 0.16), transparent 60%);
+}
+
+.shield-showcase {
+  width: 176px;
+  height: 176px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  transition: transform 280ms var(--ease);
+}
+
+.shield-showcase-sm {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  transition: transform 280ms var(--ease);
+}
+
+.engine-plate:hover .shield-showcase,
+.engine-plate:hover .shield-showcase-sm {
+  transform: scale(1.05);
+}
+
+/* Official Brand Marks Museum Plate */
+.brand-archive {
+  grid-column: span 7;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-obsidian);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand-archive-top h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 8px 0 6px;
+}
+
+.brand-archive-top p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  max-width: 48ch;
+}
+
+.brand-marks-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.mark-frame {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #000000;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.mark-frame:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.mark-frame img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: lighten;
+}
+
+.mark-frame-meta {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.mark-frame-meta strong { color: var(--ink); font-weight: 600; }
+
+/* =========================================================
+   STUDIO SECTION — Real Application Showcase
+   ========================================================= */
+.studio-workbench {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.workbench-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  flex-wrap: wrap;
+}
+
+.workbench-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.workbench-title strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.workbench-title span {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.seg-btn:hover { color: var(--ink); }
+
+.seg-btn[aria-selected="true"] {
+  background: var(--surface-elevated);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.seg-btn[data-tab="design"][aria-selected="true"] { color: var(--design); }
+.seg-btn[data-tab="photo"][aria-selected="true"] { color: var(--photo); }
+.seg-btn[data-tab="pdf"][aria-selected="true"] { color: var(--pdf); }
+
+.app-showcase-body {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  min-height: 600px;
+}
+
+.app-rail {
+  padding: 28px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.app-rail-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-rail-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--surface-obsidian);
+  border: 1px solid var(--line);
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.app-rail-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.app-rail-head h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.app-rail-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.app-rail-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.screen-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.screen-selector-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.screen-thumb {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  text-align: left;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.screen-thumb:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-elevated);
+}
+
+.screen-thumb.active {
+  background: var(--surface-elevated);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.screen-thumb[data-app="design"].active { border-color: rgba(76, 224, 122, 0.65); }
+.screen-thumb[data-app="photo"].active { border-color: rgba(63, 160, 255, 0.65); }
+.screen-thumb[data-app="pdf"].active { border-color: rgba(242, 72, 85, 0.65); }
+
+.screen-thumb-img {
+  width: 76px;
+  height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.screen-thumb-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.screen-thumb-copy strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.screen-thumb-copy span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-rail-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-platforms {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Main App Screenshot Stage */
+.app-stage {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-obsidian);
+}
+
+.app-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.app-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.app-stage-meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.app-stage-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.stage-nav-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app-stage-canvas {
+  flex: 1;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.app-window-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0a0b0f;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  cursor: zoom-in;
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  transition: border-color 200ms var(--ease), transform 220ms var(--ease);
+}
+
+.app-window-frame:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.app-window-frame img {
+  width: 100%;
+  max-height: 490px;
+  object-fit: contain;
+  background: #0b0c10;
+  display: block;
+}
+
+.app-stage-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.app-stage-caption p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  max-width: 66ch;
+  line-height: 1.6;
+}
+
+/* Editorial Photography Showcase Gallery */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  grid-template-rows: 270px 270px;
+  gap: 18px;
+}
+
+.editorial-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-obsidian);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 26px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.editorial-card.tall { grid-row: span 2; }
+.editorial-card.wide { grid-column: span 2; }
+
+.editorial-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 550ms var(--ease);
+}
+
+.editorial-card:hover img { transform: scale(1.045); }
+
+.editorial-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 7, 10, 0.92) 0%, rgba(6, 7, 10, 0.36) 46%, rgba(6, 7, 10, 0.08) 100%);
+  pointer-events: none;
+}
+
+.editorial-caption { position: relative; z-index: 2; }
+
+.editorial-meta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #d2d7e2;
+  margin-bottom: 6px;
+}
+
+.editorial-caption h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.editorial-caption p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #c2c8d6;
+  max-width: 40ch;
+}
+
+/* Pricing Section */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.plan-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-card.featured {
+  background: linear-gradient(180deg, #151925 0%, #0e1118 100%);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.plan-kicker {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.plan-card.featured .plan-kicker { color: var(--ink); }
+
+.plan-card h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 10px 0 0;
+}
+
+.plan-price-row {
+  margin: 22px 0 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.plan-price {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-period { font-size: 13px; color: var(--ink-muted); }
+.plan-summary { font-size: 13.5px; color: var(--ink-secondary); margin: 0; }
+
+.plan-list {
+  list-style: none;
+  padding: 24px 0;
+  margin: 24px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #c8cedb;
+  flex: 1;
+}
+
+.plan-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.plan-list li::before {
+  content: '—';
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.plan-notice {
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* Account & Access Portal (Supabase Customer & Admin Portal) */
+.hidden { display: none !important; }
+
+.account {
+  display: none;
+  padding: 96px 0;
+  border-top: 1px solid var(--line);
+}
+
+.account.active { display: block; }
+
+.portal-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.portal-muted { color: var(--ink-secondary); }
+
+.portal-auth {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, var(--surface-elevated), var(--surface));
+}
+
+.portal-auth-copy h3,
+.portal-welcome h3,
+.portal-card h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 10px 0 8px;
+}
+
+.portal-auth-copy > p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 340px;
+  margin: 0;
+}
+
+.portal-auth-switch {
+  display: flex;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.portal-mode {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 9px 15px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.portal-mode:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.portal-mode.active {
+  background: var(--surface-elevated);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.portal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.portal-form label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.portal-form input,
+.portal-form select,
+.checkout-app-select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 11px 13px;
+  font-size: 14px;
+  transition: border-color 160ms var(--ease);
+}
+
+.portal-form input:focus,
+.portal-form select:focus,
+.checkout-app-select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.portal-form input::placeholder { color: var(--ink-muted); }
+
+.portal-submit {
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.portal-text-button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  text-align: left;
+  padding: 6px 0;
+  transition: color 160ms var(--ease);
+}
+
+.portal-text-button:hover { color: var(--ink); }
+
+.portal-small {
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.portal-message {
+  min-height: 20px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f0c879;
+}
+
+.portal-message.success { color: var(--design); }
+.portal-message.error { color: var(--pdf); }
+
+.portal-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 20px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.portal-welcome h3 { margin: 6px 0 4px; }
+.portal-welcome p { font-size: 13.5px; color: var(--ink-secondary); margin: 0; }
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 20px;
+}
+
+.portal-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  background: var(--surface);
+  margin-top: 20px;
+}
+
+.portal-grid > .portal-card,
+.portal-grid > .portal-account-details { margin-top: 0; }
+
+.portal-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.portal-card-head h3 { margin: 6px 0 0; }
+
+.portal-live-dot {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--design);
+}
+
+.portal-admin-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line-strong);
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+
+.portal-app-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.portal-app {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  min-width: 0;
+  background: var(--bg);
+}
+
+.portal-app .tile-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 16px;
+}
+
+.portal-app .tile-icon.green { color: var(--design); }
+.portal-app .tile-icon.blue { color: var(--photo); }
+.portal-app .tile-icon.red { color: var(--pdf); }
+
+.portal-app strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  margin: 10px 0 4px;
+}
+
+.portal-app small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.portal-app .portal-app-status {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  margin-top: 12px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-secondary);
+}
+
+.portal-app.enabled .portal-app-status {
+  background: rgba(76, 224, 122, 0.12);
+  color: var(--design);
+}
+
+.portal-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.portal-detail span { color: var(--ink-muted); }
+.portal-detail b { text-align: right; overflow-wrap: anywhere; font-weight: 600; }
+
+.portal-note {
+  padding: 13px 15px;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.portal-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 24px 0;
+}
+
+.portal-card h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.portal-license {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.portal-license:last-child { border-bottom: 0; }
+.portal-license-main { min-width: 0; }
+.portal-license-main b { display: block; margin-bottom: 4px; overflow-wrap: anywhere; }
+
+.portal-license-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.portal-status {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.portal-status.active { color: var(--design); background: rgba(76, 224, 122, 0.12); }
+.portal-status.suspended { color: #f0c879; background: rgba(240, 200, 121, 0.14); }
+.portal-status.revoked { color: var(--pdf); background: rgba(242, 72, 85, 0.14); }
+
+.portal-admin { margin-top: 20px; }
+
+.portal-admin-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.portal-admin-list {
+  max-height: 390px;
+  overflow: auto;
+}
+
+.portal-customer,
+.portal-admin-license {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.portal-customer b,
+.portal-admin-license b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.portal-customer small,
+.portal-admin-license small {
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.portal-admin-license {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.portal-license-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.portal-license-actions select {
+  max-width: 130px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  font-size: 12px;
+}
+
+.portal-license-actions button {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.portal-assign-form { max-width: 440px; }
+
+/* Form fields for enquiry modal */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 14px;
+  transition: border-color 160ms var(--ease);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.field textarea { resize: vertical; min-height: 90px; line-height: 1.55; }
+
+/* Modal / Lightbox */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(4, 5, 8, 0.88);
+  backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-dialog {
+  width: min(100%, 540px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 32px;
+  position: relative;
+}
+
+.modal-dialog.lightbox {
+  width: min(100%, 1120px);
+  padding: 24px;
+  background: var(--surface-obsidian);
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin: 0;
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.modal-close:hover { border-color: var(--line-strong); color: var(--ink); }
+
+.lightbox-img {
+  width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  background: #000;
+  display: block;
+}
+
+.lightbox-foot {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.form-error {
+  color: var(--pdf);
+  font-size: 12.5px;
+  margin-top: 4px;
+  display: none;
+}
+
+.form-error.visible { display: block; }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-brand strong {
+  font-family: var(--font-display);
+  color: var(--ink);
+  letter-spacing: 0.18em;
+  font-size: 14px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--ink-secondary);
+  transition: color 160ms var(--ease);
+}
+
+.footer-links a:hover { color: var(--ink); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 120;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .hero-grid { grid-template-columns: 1fr; min-height: auto; gap: 32px; }
+  .hero-stage { min-height: 420px; }
+  .capability-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capability-cell:nth-child(2) { border-right: 0; }
+  .capability-cell:nth-child(3) { padding-left: 0; border-top: 1px solid var(--line); }
+  .capability-cell:nth-child(4) { border-top: 1px solid var(--line); }
+  .engine-plate.span-7,
+  .engine-plate.span-5,
+  .brand-archive { grid-column: span 12; }
+  .app-showcase-body { grid-template-columns: 1fr; }
+  .app-rail { border-right: 0; border-bottom: 1px solid var(--line); }
+  .screen-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screen-selector-label { grid-column: 1 / -1; }
+  .editorial-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .editorial-card { min-height: 280px; }
+  .editorial-card.tall { grid-row: auto; }
+  .editorial-card.wide { grid-column: span 2; }
+  .plans-grid { grid-template-columns: 1fr; }
+  .portal-auth,
+  .portal-grid,
+  .portal-admin-columns { grid-template-columns: 1fr; }
+  .portal-app-list { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 820px) {
+  .nav { height: 64px; gap: 16px; }
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(6, 7, 10, 0.96);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .navlinks.open { display: flex; }
+  .menu-btn { display: inline-flex; }
+  .nav-actions .btn-primary { display: none; }
+  .section { padding: 76px 0; }
+  .section-header { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
+  .engine-plate-wide { grid-template-columns: 1fr; }
+  .engine-visual { border-left: 0; border-top: 1px solid var(--line); }
+  .brand-marks-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 580px) {
+  .wrap { width: min(100% - 32px, 1240px); }
+  .hero-section { padding-top: 32px; }
+  .hero-stage { min-height: 360px; }
+  .hero-lens-info { flex-direction: column; align-items: flex-start; }
+  .capability-strip { grid-template-columns: 1fr; }
+  .capability-cell { border-right: 0; padding: 20px 0; border-top: 1px solid var(--line); }
+  .capability-cell:first-child { border-top: 0; }
+  .screen-selector { grid-template-columns: 1fr; }
+  .editorial-grid { grid-template-columns: 1fr; }
+  .editorial-card.wide { grid-column: auto; }
+  .workbench-bar, .app-rail, .app-stage-canvas { padding: 18px; }
+  .portal-auth { padding: 20px; gap: 22px; }
+  .portal-welcome { align-items: flex-start; flex-direction: column; }
+  .portal-card { padding: 18px; }
+  .portal-app-list { grid-template-columns: 1fr; }
+  .portal-license, .portal-admin-license { align-items: flex-start; flex-direction: column; }
+  .portal-admin-license { display: flex; }
+  .portal-license-actions { width: 100%; flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a href="#home" class="brand" aria-label="Patronus home">
+      <span class="brand-mark">
+        <img src="/assets/logos/patronus-master-emblem.jpg" alt="Patronus silver shield" referrerpolicy="no-referrer">
+      </span>
+      <span>PATRONUS</span>
+    </a>
+
+    <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#studio">Studio</a>
+      <a href="#gallery">Showcase</a>
+      <a href="#pricing">Plans</a>
+      <a href="#account" id="account-link">Account</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="#studio">Explore Apps</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta">
+            <span>Patronus Creative Systems</span>
+            <span aria-hidden="true">·</span>
+            <span>Design, Photography &amp; Publishing</span>
+          </div>
+
+          <h1 class="hero-title">
+            Make room for <span class="silver-ink">better craft.</span>
+          </h1>
+
+          <p class="hero-desc">
+            Patronus unites desktop page layout, non-destructive image editing, and precision PDF workflows inside one native Rust creative suite. Three specialist apps engineered to share a single rhythm.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#studio">See the Apps in Action</a>
+            <a class="btn btn-ghost" href="#ecosystem">Explore the ecosystem →</a>
+          </div>
+
+          <div class="hero-engines">
+            <span>Jump directly to app:</span>
+            <button type="button" class="engine-link" data-engine="design" data-open-tab="design">Patronus Design</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" class="engine-link" data-engine="photo" data-open-tab="photo">Patronus Photo</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" class="engine-link" data-engine="pdf" data-open-tab="pdf">Patronus PDF</button>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="hero-stage" data-lens="design">
+          <img
+            class="hero-stage-img"
+            src="/src/assets/images/patronus_hero_studio_1797674439503.jpg"
+            alt="Machined titanium and smoked glass optical prisms inside the Patronus design studio"
+            referrerpolicy="no-referrer"
+          >
+          <div class="hero-stage-tint" aria-hidden="true"></div>
+          <div class="hero-stage-scrim" aria-hidden="true"></div>
+
+          <div class="hero-stage-overlay">
+            <div class="hero-lens-tabs" role="tablist" aria-label="Preview Patronus applications">
+              <button type="button" class="lens-tab" role="tab" aria-selected="true" data-lens="design">Patronus Design</button>
+              <button type="button" class="lens-tab" role="tab" aria-selected="false" data-lens="photo">Patronus Photo</button>
+              <button type="button" class="lens-tab" role="tab" aria-selected="false" data-lens="pdf">Patronus PDF</button>
+            </div>
+
+            <div class="hero-lens-info">
+              <div>
+                <h2 class="hero-lens-title" id="hero-lens-title">Page Layout &amp; Publishing Studio</h2>
+                <p class="hero-lens-text" id="hero-lens-text">Multi-column baseline grids, linked text frames, and press-ready spreads written in pure Rust.</p>
+              </div>
+              <a class="btn btn-sm" id="hero-lens-cta" href="#studio" data-open-tab="design">View screens →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="capability-strip" aria-label="Suite overview">
+        <div class="capability-cell">
+          <div class="capability-value">03</div>
+          <div class="capability-label">Native Rust creative applications</div>
+        </div>
+        <div class="capability-cell">
+          <div class="capability-value">01</div>
+          <div class="capability-label">Unified design-to-print language</div>
+        </div>
+        <div class="capability-cell">
+          <div class="capability-value">macOS · Win · Linux</div>
+          <div class="capability-label">Cross-platform desktop &amp; WebAssembly</div>
+        </div>
+        <div class="capability-cell">
+          <div class="capability-value">PSD · PDF · Print</div>
+          <div class="capability-label">Real industry formats, zero telemetry</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosystem & Official Identity Section -->
+  <section class="section" id="ecosystem">
+    <div class="wrap">
+      <div class="section-header">
+        <div class="section-header-copy">
+          <div class="kicker">The Patronus Ecosystem</div>
+          <h2 class="section-title">Three instruments. <span class="silver-ink">One creative standard.</span></h2>
+          <p class="section-lead">Move fluidly from page layout and editorial grids to layered photographic retouching and document publishing without switching visual logic.</p>
+        </div>
+      </div>
+
+      <div class="ecosystem-bento">
+        <!-- 01. Patronus Design (Wide Feature Plate) -->
+        <article class="engine-plate engine-plate-wide span-7" data-accent="design">
+          <div class="engine-body">
+            <div>
+              <div class="engine-index tone-design">01. Page Layout &amp; Publishing</div>
+              <h3>Patronus Design</h3>
+              <p>A fast, modern desktop publishing and page layout studio built in pure Rust. Compose multi-column spreads with baseline grids, linked text frames, paragraph composition, and press-ready export.</p>
+              <div class="engine-specs">
+                <span>Baseline grids &amp; linked frames</span>
+                <span aria-hidden="true">·</span>
+                <span>Native Rust &amp; WebAssembly</span>
+                <span aria-hidden="true">·</span>
+                <span>Press-ready PDF output</span>
+              </div>
+            </div>
+            <div>
+              <a class="btn btn-sm" href="#studio" data-open-tab="design">Preview Patronus Design →</a>
+            </div>
+          </div>
+          <div class="engine-visual">
+            <img
+              class="shield-showcase"
+              src="/assets/logos/designcraft-shield.png"
+              alt="Official Patronus Design emerald shield emblem"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+        </article>
+
+        <!-- 02. Patronus Photo -->
+        <article class="engine-plate span-5" data-accent="photo">
+          <div class="engine-visual-top">
+            <img
+              class="shield-showcase-sm"
+              src="/assets/logos/photocraft-shield.png"
+              alt="Official Patronus Photo cobalt shield emblem"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            >
+            <div class="engine-index tone-photo">02. Image Editing Studio</div>
+          </div>
+          <div class="engine-body">
+            <div>
+              <h3>Patronus Photo</h3>
+              <p>A native Rust image editor built for serious work — complete with layers, masks, Curves and Hue/Saturation adjustment layers, layer styles, vectors, type, brushes, and real PSD files.</p>
+              <div class="engine-specs">
+                <span>Non-destructive layers &amp; masks</span>
+                <span aria-hidden="true">·</span>
+                <span>Real PSD support</span>
+              </div>
+            </div>
+            <div>
+              <a class="btn btn-sm" href="#studio" data-open-tab="photo">Preview Patronus Photo →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03. Patronus PDF -->
+        <article class="engine-plate span-5" data-accent="pdf">
+          <div class="engine-visual-top">
+            <img
+              class="shield-showcase-sm"
+              src="/assets/logos/pdfcraft-shield.png"
+              alt="Official Patronus PDF crimson shield emblem"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            >
+            <div class="engine-index tone-pdf">03. PDF Workbench</div>
+          </div>
+          <div class="engine-body">
+            <div>
+              <h3>Patronus PDF</h3>
+              <p>Read, annotate, organize, combine, split, fill forms, run OCR verification, and secure PDF documents inside a responsive native Rust workbench with dark and light modes.</p>
+              <div class="engine-specs">
+                <span>Threaded review &amp; forms</span>
+                <span aria-hidden="true">·</span>
+                <span>Organize, OCR &amp; redact</span>
+              </div>
+            </div>
+            <div>
+              <a class="btn btn-sm" href="#studio" data-open-tab="pdf">Preview Patronus PDF →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Official Brand Marks Museum Plate -->
+        <div class="brand-archive" id="official-brand">
+          <div class="brand-archive-top">
+            <div>
+              <div class="kicker" style="margin-bottom:6px">Official Brand Archive</div>
+              <h3>The Patronus marks.</h3>
+              <p>The brushed silver master shield and the three metallic application emblems anchor the entire visual system. Select any mark to inspect in full detail.</p>
+            </div>
+          </div>
+
+          <div class="brand-marks-grid">
+            <button
+              type="button"
+              class="mark-frame"
+              data-lightbox-src="/assets/logos/patronus-master-emblem.jpg"
+              data-lightbox-title="Patronus Master Identity"
+              data-lightbox-desc="Official brushed silver shield emblem and wordmark on obsidian."
+            >
+              <img
+                src="/assets/logos/patronus-master-emblem.jpg"
+                alt="Official silver Patronus shield and wordmark"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              >
+              <div class="mark-frame-meta">
+                <strong>Master Emblem</strong>
+                <span>Inspect ↗</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="mark-frame"
+              data-lightbox-src="/assets/logos/patronus-app-identities.jpg"
+              data-lightbox-title="Patronus Application Suite"
+              data-lightbox-desc="Official crimson Patronus PDF, emerald Patronus Design, and cobalt Patronus Photo lockups."
+            >
+              <img
+                src="/assets/logos/patronus-app-identities.jpg"
+                alt="Official Patronus PDF, Patronus Design, and Patronus Photo application emblems"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              >
+              <div class="mark-frame-meta">
+                <strong>Suite Identities</strong>
+                <span>Inspect ↗</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio Section — Real Application Screenshots -->
+  <section class="section" id="studio">
+    <div class="wrap">
+      <div class="section-header">
+        <div class="section-header-copy">
+          <div class="kicker">Inside the Applications</div>
+          <h2 class="section-title">Step inside the <span class="silver-ink">Patronus studio.</span></h2>
+          <p class="section-lead">Real captures directly from the Patronus Design, Patronus Photo, and Patronus PDF repositories. Switch between apps and screens below, or click any frame to inspect at full resolution.</p>
+        </div>
+      </div>
+
+      <div class="studio-workbench" id="studio-workbench">
+        <div class="workbench-bar">
+          <div class="workbench-title">
+            <strong>Application Showcase</strong>
+            <span aria-hidden="true">·</span>
+            <span id="studio-active-caption">Page Layout &amp; Publishing</span>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="Patronus applications">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-tab="design">Patronus Design</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="photo">Patronus Photo</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="pdf">Patronus PDF</button>
+          </div>
+        </div>
+
+        <div class="app-showcase-body">
+          <!-- Left Rail: Active App Details & Real Screen Selector -->
+          <div class="app-rail">
+            <div class="app-rail-head">
+              <div class="app-rail-icon">
+                <img id="rail-icon" src="/assets/logos/designcraft-shield.png" alt="Patronus Design emblem" referrerpolicy="no-referrer">
+              </div>
+              <div>
+                <h3 id="rail-title" class="tone-design">Patronus Design</h3>
+                <div class="app-rail-sub" id="rail-sub">Pure Rust · Page Layout Studio</div>
+              </div>
+            </div>
+
+            <p class="app-rail-desc" id="rail-desc">
+              A native desktop publishing and page layout workflow with multi-column baseline grids, linked text frames, and press-ready spread export.
+            </p>
+
+            <div class="screen-selector" id="screen-selector" aria-label="Application screens">
+              <!-- Populated dynamically from the real repo captures -->
+            </div>
+
+            <div class="app-rail-footer">
+              <div class="app-platforms" id="rail-platforms">macOS · Windows · Linux · WebAssembly</div>
+              <a class="btn btn-sm" id="rail-repo-link" href="https://github.com/darcon2k12345/designcraft" target="_blank" rel="noopener noreferrer">
+                View Patronus Design on GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Stage: High-Res Real App Screenshot Frame -->
+          <div class="app-stage">
+            <div class="app-stage-bar">
+              <div class="app-stage-meta">
+                <strong id="stage-screen-title">Multi-Column Spread Workspace</strong>
+                <span aria-hidden="true">·</span>
+                <span class="mono" id="stage-counter">01 / 04</span>
+              </div>
+
+              <div class="app-stage-controls">
+                <button type="button" class="stage-nav-btn" id="stage-prev" aria-label="Previous screenshot">←</button>
+                <button type="button" class="stage-nav-btn" id="stage-next" aria-label="Next screenshot">→</button>
+                <button type="button" class="btn btn-sm" id="stage-fullscreen">Inspect Fullscreen ↗</button>
+              </div>
+            </div>
+
+            <div class="app-stage-canvas">
+              <button type="button" class="app-window-frame" id="stage-image-btn" aria-label="Inspect screenshot at full size">
+                <img id="stage-img" src="/assets/apps/design/ui-spread.png" alt="Patronus Design spread layout interface" referrerpolicy="no-referrer">
+              </button>
+
+              <div class="app-stage-caption">
+                <p id="stage-screen-desc">
+                  Live double-page magazine spread in Patronus Design showing baseline grid guides, linked three-column text frames, text wrap controls, and the Transform &amp; Appearance inspector.
+                </p>
+                <span class="mono" style="font-size:12px;color:var(--ink-muted)" id="stage-file-label">docs/images/ui-spread.png</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Showcase Gallery -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="section-header">
+        <div class="section-header-copy">
+          <div class="kicker">Craft &amp; Discipline</div>
+          <h2 class="section-title">Built for people who <span class="silver-ink">sweat every detail.</span></h2>
+          <p class="section-lead">From embossed brand stationery and dramatic architectural photography to tactile Swiss-grid print spreads — Patronus focuses on the finish that makes work unforgettable.</p>
+        </div>
+      </div>
+
+      <div class="editorial-grid">
+        <button
+          type="button"
+          class="editorial-card tall"
+          data-lightbox-src="/src/assets/images/showcase_identity_craft_1797674438323.jpg"
+          data-lightbox-title="01. Identity &amp; Layout Systems"
+          data-lightbox-desc="Turning sharp geometric ideas into lasting physical and digital publications with Patronus Design."
+          data-lightbox-tab="design"
+        >
+          <img
+            src="/src/assets/images/showcase_identity_craft_1797674438323.jpg"
+            alt="Silver foil blind-debossed geometric brand mark on black cotton paper"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          >
+          <div class="editorial-scrim" aria-hidden="true"></div>
+          <div class="editorial-caption">
+            <div class="editorial-meta">01. Layout &amp; Identity · Patronus Design</div>
+            <h3>The discipline of a sharp grid.</h3>
+            <p>Clean geometry, restrained weight, and tactile presence across every medium.</p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="editorial-card"
+          data-lightbox-src="/src/assets/images/showcase_photo_darkroom_1797674437353.jpg"
+          data-lightbox-title="02. Photographic Finishing"
+          data-lightbox-desc="Shaping shadow density, highlight roll-off, and non-destructive colour layers in Patronus Photo."
+          data-lightbox-tab="photo"
+        >
+          <img
+            src="/src/assets/images/showcase_photo_darkroom_1797674437353.jpg"
+            alt="Brutalist concrete courtyard bathed in golden light at twilight"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          >
+          <div class="editorial-scrim" aria-hidden="true"></div>
+          <div class="editorial-caption">
+            <div class="editorial-meta">02. Photographic Finishing · Patronus Photo</div>
+            <h3>Finding the tonal balance.</h3>
+            <p>Sculpt light and atmosphere until the frame holds the room.</p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="editorial-card"
+          data-lightbox-src="/src/assets/images/showcase_editorial_print_1797674437909.jpg"
+          data-lightbox-title="03. Document &amp; Print Review"
+          data-lightbox-desc="Reviewing facing spreads, annotations, forms, and press-ready documents with Patronus PDF."
+          data-lightbox-tab="pdf"
+        >
+          <img
+            src="/src/assets/images/showcase_editorial_print_1797674437909.jpg"
+            alt="Open Swiss-grid art monograph book resting on a dark basalt desk"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          >
+          <div class="editorial-scrim" aria-hidden="true"></div>
+          <div class="editorial-caption">
+            <div class="editorial-meta">03. Document Publishing · Patronus PDF</div>
+            <h3>Making every page earn its margin.</h3>
+            <p>Structured spreads and crisp review tools that let ideas breathe.</p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="editorial-card wide"
+          data-lightbox-src="/src/assets/images/showcase_creative_flow_1797674437190.jpg"
+          data-lightbox-title="04. Connected Workflow"
+          data-lightbox-desc="Three specialist instruments calibrated to one cohesive visual language — Patronus Design, Patronus Photo, and Patronus PDF."
+          data-lightbox-tab="design"
+        >
+          <img
+            src="/src/assets/images/showcase_creative_flow_1797674437190.jpg"
+            alt="Precision matte-black drafting tools and emerald, cobalt, and crimson optical glass prisms"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          >
+          <div class="editorial-scrim" aria-hidden="true"></div>
+          <div class="editorial-caption">
+            <div class="editorial-meta">04. Creative Flow · Full Ecosystem</div>
+            <h3>Calibrated tools for every stage of the work.</h3>
+            <p>Move from page layout to layered image retouching and final PDF production without friction.</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans Section -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-header">
+        <div class="section-header-copy">
+          <div class="kicker">Patronus Plans</div>
+          <h2 class="section-title">Choose your <span class="silver-ink">creative toolkit.</span></h2>
+          <p class="section-lead">Straightforward licensing for independent designers, full-suite studios, and multi-seat organisations.</p>
+        </div>
+      </div>
+
+      <div class="plans-grid">
+        <article class="plan-card">
+          <div class="plan-kicker">Choose One App</div>
+          <h3>Patronus Singular</h3>
+          <div class="plan-price-row">
+            <span class="plan-price">£19.99</span>
+            <span class="plan-period">/ month</span>
+          </div>
+          <p class="plan-summary">One Patronus app of your choice.</p>
+          <label class="field" style="margin:0 0 18px">
+            <span class="field-row">Choose your app</span>
+            <select id="singular-app-choice" class="checkout-app-select">
+              <option value="designcraft">Patronus Design</option>
+              <option value="photocraft">Patronus Photo</option>
+              <option value="pdfcraft">Patronus PDF</option>
+            </select>
+          </label>
+          <ul class="plan-list">
+            <li>Choose Patronus Design, Patronus Photo, or Patronus PDF</li>
+            <li>Access to your selected specialist application</li>
+            <li>Ideal for focused creative work</li>
+          </ul>
+          <button type="button" class="btn" data-checkout-product="singular">Subscribe to Singular</button>
+        </article>
+
+        <article class="plan-card featured">
+          <div class="plan-kicker">All-in-One Creative Suite</div>
+          <h3>Patronus Creative Cloud</h3>
+          <div class="plan-price-row">
+            <span class="plan-price">£29.99</span>
+            <span class="plan-period">/ month</span>
+          </div>
+          <p class="plan-summary">The complete three-app ecosystem.</p>
+          <ul class="plan-list">
+            <li>Patronus Design, Patronus Photo, and Patronus PDF</li>
+            <li>Move between all three creative tools</li>
+            <li>One connected creative workspace</li>
+          </ul>
+          <button type="button" class="btn btn-primary" data-checkout-product="creative_suite">Subscribe to Creative Cloud</button>
+        </article>
+
+        <article class="plan-card">
+          <div class="plan-kicker">For Organisations</div>
+          <h3>Enterprise</h3>
+          <div class="plan-price-row">
+            <span class="plan-price">£39.99</span>
+            <span class="plan-period">/ month</span>
+          </div>
+          <p class="plan-summary">For teams and professional environments.</p>
+          <ul class="plan-list">
+            <li>Access to the Patronus creative suite</li>
+            <li>Designed for team and business use</li>
+            <li>Enterprise administration features are in development</li>
+          </ul>
+          <a href="mailto:hello@patronus.studio?subject=Patronus%20Enterprise" class="btn">Enquire about Enterprise</a>
+        </article>
+      </div>
+
+      <p class="plan-notice" id="pricing-checkout-message" role="status" aria-live="polite">Test mode only: checkout uses Stripe test payments and no real money is charged. Enterprise checkout will open when its administration features are ready.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Account & Access Portal Section -->
+<section class="account" id="account" aria-label="Account and access">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-header-copy">
+        <div class="kicker">Your workspace</div>
+        <h2 class="section-title">Account &amp; <span class="silver-ink">access.</span></h2>
+        <p class="section-lead">Sign in to manage your Patronus apps and licences.</p>
+      </div>
+    </div>
+
+    <div class="portal-auth" id="portal-auth">
+      <div class="portal-auth-copy">
+        <div class="portal-eyebrow">PATRONUS MEMBER ACCESS</div>
+        <h3 id="auth-heading">Welcome back.</h3>
+        <p>Sign in to see your applications, licence details and account information.</p>
+        <div class="portal-auth-switch">
+          <button class="portal-mode active" type="button" data-auth-mode="login">Sign in</button>
+          <button class="portal-mode" type="button" data-auth-mode="signup">Create account</button>
+        </div>
+      </div>
+
+      <div class="portal-auth-forms">
+        <form id="portal-login-form" class="portal-form">
+          <label for="portal-login-email">Email address</label>
+          <input id="portal-login-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <label for="portal-login-password">Password</label>
+          <input id="portal-login-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+          <button class="btn btn-primary portal-submit" type="submit">Sign in <span>→</span></button>
+          <button class="portal-text-button" id="portal-forgot" type="button">Forgot your password?</button>
+        </form>
+
+        <form id="portal-signup-form" class="portal-form hidden">
+          <label for="portal-signup-name">Your name</label>
+          <input id="portal-signup-name" name="full_name" type="text" autocomplete="name" required placeholder="Full name">
+          <label for="portal-signup-email">Email address</label>
+          <input id="portal-signup-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <label for="portal-signup-password">Create a password</label>
+          <input id="portal-signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+          <button class="btn btn-primary portal-submit" type="submit">Create account <span>→</span></button>
+          <p class="portal-small portal-muted" style="margin:4px 0 0">You may be asked to confirm your email address before signing in.</p>
+        </form>
+
+        <p class="portal-message" id="portal-auth-message" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div id="portal-dashboard" class="hidden">
+      <div class="portal-welcome">
+        <div>
+          <div class="portal-eyebrow">SIGNED-IN WORKSPACE</div>
+          <h3 id="portal-welcome-title">Your Patronus account</h3>
+          <p id="portal-user-email"></p>
+        </div>
+        <button class="btn btn-sm" id="portal-signout" type="button">Sign out</button>
+      </div>
+
+      <div class="portal-grid">
+        <section class="portal-card">
+          <div class="portal-card-head">
+            <div>
+              <div class="portal-eyebrow">YOUR SUBSCRIPTIONS</div>
+              <h3>Application access</h3>
+            </div>
+            <span class="portal-live-dot">● ACCOUNT</span>
+          </div>
+          <p class="portal-muted portal-small" style="margin:8px 0 0">Your access is based on the active licences assigned to your account.</p>
+          <div id="portal-app-access" class="portal-app-list"><p class="portal-muted portal-small">Loading your application access…</p></div>
+          <div class="portal-divider"></div>
+          <h4>Your licence records</h4>
+          <div id="portal-own-licenses"><p class="portal-muted portal-small">Loading licences…</p></div>
+        </section>
+
+        <aside class="portal-card portal-account-details">
+          <div class="portal-eyebrow">ACCOUNT DETAILS</div>
+          <h3>Your profile</h3>
+          <p class="portal-muted portal-small" style="margin:0 0 12px">Your account information is private to your signed-in session.</p>
+          <div class="portal-detail"><span>Name</span><b id="portal-profile-name">—</b></div>
+          <div class="portal-detail"><span>Email</span><b id="portal-profile-email">—</b></div>
+          <div class="portal-detail"><span>Account type</span><b id="portal-account-type">Customer</b></div>
+          <div class="portal-note">Billing and invoices will be available here once secure checkout is connected. No payment details are collected on this page.</div>
+        </aside>
+      </div>
+
+      <section id="portal-admin" class="portal-card portal-admin hidden">
+        <div class="portal-card-head">
+          <div>
+            <div class="portal-eyebrow">PATRONUS CONTROL ROOM</div>
+            <h3>Administrator dashboard</h3>
+          </div>
+          <span class="portal-admin-tag">ADMIN</span>
+        </div>
+        <p class="portal-muted portal-small" style="margin:8px 0 0">Manage customer records and application licences. Changes are processed by the secured Patronus-admin function.</p>
+
+        <div class="portal-admin-columns">
+          <div>
+            <h4>Assign a licence</h4>
+            <form id="portal-assign-form" class="portal-form portal-assign-form">
+              <label for="portal-customer-select">Customer account</label>
+              <select id="portal-customer-select" required><option value="">Loading customers…</option></select>
+              <label for="portal-product-select">Package</label>
+              <select id="portal-product-select" required>
+                <option value="singular">Patronus Singular — £19.99</option>
+                <option value="creative_cloud">Patronus Creative Cloud — £29.99</option>
+                <option value="enterprise">Patronus Enterprise — £39.99</option>
+              </select>
+              <div id="portal-app-select-wrap">
+                <label for="portal-app-select">Singular application</label>
+                <select id="portal-app-select">
+                  <option value="designcraft">Patronus Design</option>
+                  <option value="photocraft">Patronus Photo</option>
+                  <option value="pdfcraft">Patronus PDF</option>
+                </select>
+              </div>
+              <button class="btn btn-primary portal-submit" type="submit">Assign licence <span>→</span></button>
+              <p class="portal-message" id="portal-assign-message" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div>
+            <h4>Customer accounts</h4>
+            <div id="portal-admin-customers" class="portal-admin-list"><p class="portal-muted portal-small">Loading customers…</p></div>
+          </div>
+        </div>
+
+        <div class="portal-divider"></div>
+        <div class="portal-card-head">
+          <div>
+            <h4>Zoho Invoice</h4>
+            <p class="portal-muted portal-small" style="margin:0">Check the secure connection to your Zoho organisation.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="portal-test-zoho">Test Zoho connection</button>
+        </div>
+        <div id="portal-zoho-result" class="portal-message" role="status" aria-live="polite"></div>
+
+        <div class="portal-divider"></div>
+        <div class="portal-card-head">
+          <div>
+            <h4>All licences</h4>
+            <p class="portal-muted portal-small" style="margin:0">Review, suspend or reactivate assigned licences.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="portal-refresh-admin">Refresh</button>
+        </div>
+        <div id="portal-admin-licenses" class="portal-admin-list"><p class="portal-muted portal-small">Loading licences…</p></div>
+        <p class="portal-note">Enterprise organisation controls and payment-triggered licence activation are not enabled yet. Licences assigned here are manual administrator assignments.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>PATRONUS</strong>
+      <span aria-hidden="true">·</span>
+      <span>© <span id="year"></span> Patronus Creative Systems</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/darcon2k12345/designcraft" target="_blank" rel="noopener noreferrer">Patronus Design GitHub ↗</a>
+      <a href="https://github.com/darcon2k12345/photocraft" target="_blank" rel="noopener noreferrer">Patronus Photo GitHub ↗</a>
+      <a href="https://github.com/darcon2k12345/pdfcraft" target="_blank" rel="noopener noreferrer">Patronus PDF GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Plan Enquiry Modal -->
+<div class="modal-backdrop" id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-modal-title">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <div>
+        <div class="kicker" style="margin-bottom:4px">Plan Enquiry</div>
+        <h3 id="enquiry-modal-title">Patronus Creative Cloud</h3>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="enquiry-modal" aria-label="Close modal">✕</button>
+    </div>
+
+    <form id="enquiry-form" novalidate style="display:flex;flex-direction:column;gap:16px">
+      <input type="hidden" id="enquiry-plan-input" value="">
+      <label class="field">
+        <span class="field-row"><span>Your name</span></span>
+        <input type="text" id="enquiry-name" placeholder="Alex Mercer" required>
+        <span class="form-error" id="err-name">Please enter your name.</span>
+      </label>
+      <label class="field">
+        <span class="field-row"><span>Work email</span></span>
+        <input type="email" id="enquiry-email" placeholder="alex@studio.co" required>
+        <span class="form-error" id="err-email">Please enter a valid email address.</span>
+      </label>
+      <label class="field">
+        <span class="field-row"><span>Team size or notes (optional)</span></span>
+        <textarea id="enquiry-notes" rows="3" placeholder="Tell us how you plan to use Patronus..."></textarea>
+      </label>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:4px;flex-wrap:wrap">
+        <button type="submit" class="btn btn-primary" style="flex:1">Prepare Enquiry</button>
+        <a class="btn" id="enquiry-mailto" href="mailto:hello@patronus.studio">Email Directly ↗</a>
+      </div>
+      <p style="margin:0;font-size:12px;color:var(--ink-muted)">
+        This front-end preview validates your details locally and does not charge or store payment credentials.
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- Studio Lightbox Modal -->
+<div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+  <div class="modal-dialog lightbox">
+    <div class="modal-head">
+      <div>
+        <h3 id="lightbox-title">Studio Inspection</h3>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button type="button" class="stage-nav-btn" id="lightbox-prev" aria-label="Previous image" style="display:none">←</button>
+        <button type="button" class="stage-nav-btn" id="lightbox-next" aria-label="Next image" style="display:none">→</button>
+        <button type="button" class="modal-close" data-close-modal="lightbox-modal" aria-label="Close lightbox">✕</button>
+      </div>
+    </div>
+    <img class="lightbox-img" id="lightbox-img" alt="" referrerpolicy="no-referrer">
+    <div class="lightbox-foot">
+      <p id="lightbox-desc" style="margin:0;color:var(--ink-secondary);font-size:14px;max-width:68ch"></p>
+      <button type="button" class="btn btn-primary btn-sm" id="lightbox-action" style="display:none">View App →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  $('#year').textContent = new Date().getFullYear();
+
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  /* Mobile Navigation */
+  const menu = $('#navlinks');
+  const menuBtn = $('#menu-btn');
+  menuBtn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
+  $$('#navlinks a').forEach((a) => {
+    a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* Hero Interactive Lens Switcher */
+  const heroLensData = {
+    design: {
+      title: 'Page Layout & Publishing Studio',
+      text: 'Multi-column baseline grids, linked text frames, and press-ready spreads written in pure Rust.',
+      cta: 'View Patronus Design →'
+    },
+    photo: {
+      title: 'Non-Destructive Image Editing',
+      text: 'Layers, masks, Curves adjustment layers, layer styles, vectors, type, and real PSD files in pure Rust.',
+      cta: 'View Patronus Photo →'
+    },
+    pdf: {
+      title: 'Modern PDF Reader & Workbench',
+      text: 'Read, annotate, organize pages, fill interactive forms, run OCR, and secure documents with zero telemetry.',
+      cta: 'View Patronus PDF →'
+    }
+  };
+
+  function setHeroLens(lens) {
+    const data = heroLensData[lens];
+    if (!data) return;
+    $('#hero-stage').dataset.lens = lens;
+    $$('.lens-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lens === lens)));
+    $('#hero-lens-title').textContent = data.title;
+    $('#hero-lens-text').textContent = data.text;
+    const cta = $('#hero-lens-cta');
+    cta.textContent = data.cta;
+    cta.dataset.openTab = lens;
+  }
+
+  $$('.lens-tab').forEach((btn) => {
+    btn.addEventListener('click', () => setHeroLens(btn.dataset.lens));
+  });
+
+  /* =========================================================
+     REAL APPLICATION SHOWCASE DATA (FROM GITHUB REPOS)
+     ========================================================= */
+  const appShowcaseData = {
+    design: {
+      name: 'Patronus Design',
+      toneClass: 'tone-design',
+      caption: 'Page Layout & Publishing',
+      sub: 'Pure Rust · Desktop Publishing Studio',
+      desc: 'A fast, open-source desktop publishing and page layout studio built in pure Rust — engineered for editorial grids, linked text frames, paragraph composition, and press-ready PDF spreads.',
+      icon: '/assets/logos/designcraft-shield.png',
+      platforms: 'macOS · Windows · Linux · WebAssembly',
+      repoUrl: 'https://github.com/darcon2k12345/designcraft',
+      repoLabel: 'View Patronus Design on GitHub ↗',
+      screens: [
+        {
+          title: 'Multi-Column Spread Workspace',
+          short: 'Baseline grids & inspectors',
+          src: '/assets/apps/design/ui-spread.png',
+          file: 'docs/images/ui-spread.png',
+          desc: 'Live double-page magazine spread in Patronus Design showing baseline grid guides, linked three-column text frames, text wrap controls, and the Transform & Appearance inspector.'
+        },
+        {
+          title: 'Cover Page Output',
+          short: 'Full-bleed editorial cover',
+          src: '/assets/apps/design/page-cover.png',
+          file: 'docs/images/page-cover.png',
+          desc: '“The Quiet Art of Layout” — full-bleed cover typography and layered vector illustration rendered directly from Patronus Design.'
+        },
+        {
+          title: 'Feature Spread · Page 02',
+          short: 'Column rhythm & photography',
+          src: '/assets/apps/design/page-2.png',
+          file: 'docs/images/page-2.png',
+          desc: 'Balanced multi-column editorial spread demonstrating clean margins, captions, drop-cap rhythm, and optical paragraph composition.'
+        },
+        {
+          title: 'Feature Spread · Page 03',
+          short: 'Pull quotes & running heads',
+          src: '/assets/apps/design/page-3.png',
+          file: 'docs/images/page-3.png',
+          desc: 'Three-column article flow featuring integrated pull quotes, consistent gutter spacing, and running headers.'
+        }
+      ]
+    },
+    photo: {
+      name: 'Patronus Photo',
+      toneClass: 'tone-photo',
+      caption: 'Non-Destructive Image Editing',
+      sub: 'Pure Rust · Raster & PSD Studio',
+      desc: 'A native, clean-room image editing studio rebuilt in pure Rust — featuring non-destructive layers, masks, Curves and Hue/Saturation adjustments, layer styles, vectors, type, and real PSD files.',
+      icon: '/assets/logos/photocraft-shield.png',
+      platforms: 'macOS · Windows · Linux · FreeBSD · Web',
+      repoUrl: 'https://github.com/darcon2k12345/photocraft',
+      repoLabel: 'View Patronus Photo on GitHub ↗',
+      screens: [
+        {
+          title: 'Curves & Layered Composition',
+          short: 'Live RGB histogram & effects',
+          src: '/assets/apps/photo/demo.jpg',
+          file: 'docs/images/patronusphoto-demo.jpg',
+          desc: 'Editing Hokusai’s The Great Wave with live RGB Curves adjustment layers, Vibrance, typography layers, and a drop-shadowed caption card.'
+        },
+        {
+          title: 'Masks & Selective Grading',
+          short: 'Elliptical mask + Hue/Sat',
+          src: '/assets/apps/photo/masks.jpg',
+          file: 'docs/images/patronusphoto-masks.jpg',
+          desc: 'Live elliptical selection driving a non-destructive Hue/Saturation adjustment mask on Girl with a Pearl Earring.'
+        },
+        {
+          title: 'Colour & Tone Adjustments',
+          short: 'Non-destructive adjustment stack',
+          src: '/assets/apps/photo/adjustments.jpg',
+          file: 'docs/images/patronusphoto-adjustments.jpg',
+          desc: 'Stackable adjustment layers with real-time histogram feedback, clipping masks, and instant visibility toggles.'
+        },
+        {
+          title: 'Layer Styles & Effects',
+          short: 'Live drop shadows & strokes',
+          src: '/assets/apps/photo/layer-styles.jpg',
+          file: 'docs/images/patronusphoto-layer-styles.jpg',
+          desc: 'Interactive Layer Styles panel for non-destructive shadows, strokes, glows, and blending modes.'
+        },
+        {
+          title: 'Filter Pipeline',
+          short: 'High-speed native raster filters',
+          src: '/assets/apps/photo/filters.jpg',
+          file: 'docs/images/patronusphoto-filters.jpg',
+          desc: 'Real-time native Rust filter processing with immediate canvas feedback and precision parameter sliders.'
+        },
+        {
+          title: 'Vector Shapes & Paths',
+          short: 'Crisp resolution-independent paths',
+          src: '/assets/apps/photo/vector.jpg',
+          file: 'docs/images/patronusphoto-vector.jpg',
+          desc: 'Integrated vector shape layers and path operations working seamlessly alongside raster layers.'
+        }
+      ]
+    },
+    pdf: {
+      name: 'Patronus PDF',
+      toneClass: 'tone-pdf',
+      caption: 'PDF Reader & Document Workbench',
+      sub: 'Pure Rust · Document Workbench',
+      desc: 'A fast, modern PDF reader and editor written in Rust from the ground up — read, annotate, organize, combine, split, fill forms, verify OCR, and secure documents with zero telemetry.',
+      icon: '/assets/logos/pdfcraft-shield.png',
+      platforms: 'macOS · Windows · Linux · FreeBSD · Web',
+      repoUrl: 'https://github.com/darcon2k12345/pdfcraft',
+      repoLabel: 'View Patronus PDF on GitHub ↗',
+      screens: [
+        {
+          title: 'Dark Mode & Threaded Review',
+          short: 'Tools rail + 20 reviewer notes',
+          src: '/assets/apps/pdf/dark.png',
+          file: 'docs/images/patronuspdf-dark.png',
+          desc: 'Dark-theme Patronus PDF workbench featuring the All Tools sidebar, crisp syntax-highlighted page rendering, and threaded reviewer comments.'
+        },
+        {
+          title: 'Organize Pages Grid',
+          short: 'Multi-select reorder & split',
+          src: '/assets/apps/pdf/organize.png',
+          file: 'docs/images/patronuspdf-organize.png',
+          desc: 'Visual page organizer showing multi-page selection for rotating, deleting, extracting, inserting, and splitting PDF documents.'
+        },
+        {
+          title: 'Two-Up Facing Spreads',
+          short: 'Book & print proof view',
+          src: '/assets/apps/pdf/twoup.png',
+          file: 'docs/images/patronuspdf-twoup.png',
+          desc: 'Side-by-side two-up spread reading view designed for checking editorial flow, margins, and print proofs.'
+        },
+        {
+          title: 'Light Theme Reader & Markup',
+          short: 'Full annotation suite',
+          src: '/assets/apps/pdf/viewer.png',
+          file: 'docs/images/patronuspdf-viewer.png',
+          desc: 'High-clarity document viewer with floating markup toolbar, highlight annotations, and sidebar navigation.'
+        },
+        {
+          title: 'Interactive PDF Forms',
+          short: 'Field detection & Fill & Sign',
+          src: '/assets/apps/pdf/forms.png',
+          file: 'docs/images/patronuspdf-forms.png',
+          desc: 'Built-in interactive form field highlighting, filling, signing, and form preparation controls.'
+        },
+        {
+          title: 'Complete PDF Tools Suite',
+          short: 'OCR, redact, protect & combine',
+          src: '/assets/apps/pdf/tools.png',
+          file: 'docs/images/patronuspdf-tools.png',
+          desc: 'All document operations in one place: Export, Fill & Sign, Combine, Organize, Scan & OCR, Protect, Redact, Compress, and Certificates.'
+        }
+      ]
+    }
+  };
+
+  let activeApp = 'design';
+  let activeScreenIdx = 0;
+
+  function renderAppShowcase(appKey, screenIdx = 0) {
+    const app = appShowcaseData[appKey];
+    if (!app) return;
+    activeApp = appKey;
+    activeScreenIdx = ((screenIdx % app.screens.length) + app.screens.length) % app.screens.length;
+    const screen = app.screens[activeScreenIdx];
+
+    // Update top segmented tabs
+    $$('.seg-btn').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === appKey)));
+    $('#studio-active-caption').textContent = app.caption;
+
+    // Update left rail metadata
+    const railIcon = $('#rail-icon');
+    railIcon.src = app.icon;
+    railIcon.alt = `${app.name} emblem`;
+
+    const railTitle = $('#rail-title');
+    railTitle.textContent = app.name;
+    railTitle.className = app.toneClass;
+
+    $('#rail-sub').textContent = app.sub;
+    $('#rail-desc').textContent = app.desc;
+    $('#rail-platforms').textContent = app.platforms;
+
+    const repoLink = $('#rail-repo-link');
+    repoLink.href = app.repoUrl;
+    repoLink.textContent = app.repoLabel;
+
+    // Render thumbnail selector
+    const selector = $('#screen-selector');
+    selector.innerHTML = `
+      <div class="screen-selector-label">
+        <span>Captured screens</span>
+        <span class="mono">${String(app.screens.length).padStart(2, '0')} views</span>
+      </div>
+      ${app.screens.map((s, idx) => `
+        <button
+          type="button"
+          class="screen-thumb ${idx === activeScreenIdx ? 'active' : ''}"
+          data-app="${appKey}"
+          data-screen-idx="${idx}"
+          aria-pressed="${idx === activeScreenIdx}"
+        >
+          <span class="screen-thumb-img">
+            <img src="${s.src}" alt="${s.title}" loading="lazy" referrerpolicy="no-referrer">
+          </span>
+          <span class="screen-thumb-copy">
+            <strong>${s.title}</strong>
+            <span>${s.short}</span>
+          </span>
+        </button>
+      `).join('')}
+    `;
+
+    selector.querySelectorAll('.screen-thumb').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderAppShowcase(activeApp, Number(btn.dataset.screenIdx));
+      });
+    });
+
+    // Update right stage
+    $('#stage-screen-title').textContent = screen.title;
+    $('#stage-counter').textContent = `${String(activeScreenIdx + 1).padStart(2, '0')} / ${String(app.screens.length).padStart(2, '0')}`;
+    const stageImg = $('#stage-img');
+    stageImg.src = screen.src;
+    stageImg.alt = `${app.name} — ${screen.title}`;
+    $('#stage-screen-desc').textContent = screen.desc;
+    $('#stage-file-label').textContent = screen.file;
+  }
+
+  $$('.seg-btn').forEach((b) => b.addEventListener('click', () => renderAppShowcase(b.dataset.tab, 0)));
+
+  $$('[data-open-tab]').forEach((el) => {
+    el.addEventListener('click', () => {
+      renderAppShowcase(el.dataset.openTab, 0);
+      if (el.tagName === 'BUTTON') {
+        $('#studio').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  $('#stage-prev').addEventListener('click', () => renderAppShowcase(activeApp, activeScreenIdx - 1));
+  $('#stage-next').addEventListener('click', () => renderAppShowcase(activeApp, activeScreenIdx + 1));
+
+  renderAppShowcase('design', 0);
+
+  /* Show account view while keeping the page's studio accessible */
+  $('#account-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    const acc = $('#account');
+    acc.classList.add('active');
+    acc.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* =========================================================
+     MODALS: PLAN ENQUIRY & STUDIO LIGHTBOX
+     ========================================================= */
+  function openModal(id) {
+    $('#' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    $('#' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  $$('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+  });
+
+  $$('.modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal(backdrop.id);
+    });
+  });
+
+  /* Plan Enquiry Handlers */
+  $$('[data-enquire-plan]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const plan = btn.dataset.enquirePlan;
+      $('#enquiry-modal-title').textContent = plan;
+      $('#enquiry-plan-input').value = plan;
+      $('#enquiry-mailto').href = `mailto:hello@patronus.studio?subject=${encodeURIComponent(plan + ' enquiry')}`;
+      $('#err-name').classList.remove('visible');
+      $('#err-email').classList.remove('visible');
+      openModal('enquiry-modal');
+      $('#enquiry-name').focus();
+    });
+  });
+
+  $('#enquiry-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#enquiry-name').value.trim();
+    const email = $('#enquiry-email').value.trim();
+    const plan = $('#enquiry-plan-input').value;
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    $('#err-name').classList.toggle('visible', !name);
+    $('#err-email').classList.toggle('visible', !validEmail);
+
+    if (!name || !validEmail) return;
+
+    closeModal('enquiry-modal');
+    $('#enquiry-form').reset();
+    toast(`Enquiry prepared for ${plan}. We'll follow up at ${email}.`);
+  });
+
+  /* Lightbox Handlers (supports both standalone gallery items & cycling real app screens) */
+  const lightboxAction = $('#lightbox-action');
+  const lightboxPrev = $('#lightbox-prev');
+  const lightboxNext = $('#lightbox-next');
+  let lightboxTargetTab = null;
+  let lightboxMode = 'static'; // 'static' | 'app'
+
+  function syncAppLightbox() {
+    const app = appShowcaseData[activeApp];
+    const screen = app.screens[activeScreenIdx];
+    $('#lightbox-img').src = screen.src;
+    $('#lightbox-img').alt = `${app.name} — ${screen.title}`;
+    $('#lightbox-title').textContent = `${app.name} · ${screen.title}`;
+    $('#lightbox-desc').textContent = screen.desc;
+    lightboxPrev.style.display = 'grid';
+    lightboxNext.style.display = 'grid';
+    lightboxAction.style.display = 'none';
+  }
+
+  function openAppFullscreen() {
+    lightboxMode = 'app';
+    syncAppLightbox();
+    openModal('lightbox-modal');
+  }
+
+  $('#stage-image-btn').addEventListener('click', openAppFullscreen);
+  $('#stage-fullscreen').addEventListener('click', openAppFullscreen);
+
+  lightboxPrev.addEventListener('click', () => {
+    if (lightboxMode !== 'app') return;
+    renderAppShowcase(activeApp, activeScreenIdx - 1);
+    syncAppLightbox();
+  });
+
+  lightboxNext.addEventListener('click', () => {
+    if (lightboxMode !== 'app') return;
+    renderAppShowcase(activeApp, activeScreenIdx + 1);
+    syncAppLightbox();
+  });
+
+  $$('[data-lightbox-src]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      lightboxMode = 'static';
+      $('#lightbox-img').src = trigger.dataset.lightboxSrc;
+      $('#lightbox-img').alt = trigger.dataset.lightboxTitle;
+      $('#lightbox-title').textContent = trigger.dataset.lightboxTitle;
+      $('#lightbox-desc').textContent = trigger.dataset.lightboxDesc || '';
+      lightboxTargetTab = trigger.dataset.lightboxTab || null;
+      lightboxPrev.style.display = 'none';
+      lightboxNext.style.display = 'none';
+
+      if (lightboxTargetTab) {
+        lightboxAction.style.display = 'inline-flex';
+        const names = { design: 'Patronus Design', photo: 'Patronus Photo', pdf: 'Patronus PDF' };
+        lightboxAction.textContent = `Explore ${names[lightboxTargetTab]} →`;
+      } else {
+        lightboxAction.style.display = 'none';
+      }
+      openModal('lightbox-modal');
+    });
+  });
+
+  lightboxAction.addEventListener('click', () => {
+    if (!lightboxTargetTab) return;
+    closeModal('lightbox-modal');
+    renderAppShowcase(lightboxTargetTab, 0);
+    $('#studio').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const lbOpen = $('#lightbox-modal').classList.contains('open');
+    if (e.key === 'Escape') {
+      $$('.modal-backdrop.open').forEach((m) => closeModal(m.id));
+    } else if (lbOpen && lightboxMode === 'app' && e.key === 'ArrowRight') {
+      renderAppShowcase(activeApp, activeScreenIdx + 1);
+      syncAppLightbox();
+    } else if (lbOpen && lightboxMode === 'app' && e.key === 'ArrowLeft') {
+      renderAppShowcase(activeApp, activeScreenIdx - 1);
+      syncAppLightbox();
+    }
+  });
+})();
+</script>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL = "https://eaevvmqabsjeqacfzlnz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cnH-L10G3Hh8pVX3i4lp1w_eerublb7";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const byId = (id) => document.getElementById(id);
+const authView = byId("portal-auth");
+const dashboard = byId("portal-dashboard");
+const authMessage = byId("portal-auth-message");
+let currentUser = null;
+let adminCustomers = [];
+let adminLicenses = [];
+
+function showPortalToast(msg) {
+  const el = byId("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showPortalToast.timer);
+  showPortalToast.timer = setTimeout(() => el.classList.remove("show"), 3600);
+}
+
+// Secure Stripe Checkout (test mode). Customers must sign in before checkout.
+document.querySelectorAll("[data-checkout-product]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const product_code = button.dataset.checkoutProduct;
+    const app_code = product_code === "singular" ? byId("singular-app-choice").value : null;
+    const message = byId("pricing-checkout-message");
+    const originalText = button.textContent;
+    button.disabled = true;
+    button.textContent = "Preparing secure checkout…";
+    message.textContent = "";
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) {
+        message.textContent = "Please sign in or create a Patronus account before subscribing.";
+        byId("account").classList.add("active");
+        showAuthMode("login");
+        byId("account").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const { data, error } = await supabase.functions.invoke("create-checkout-session", {
+        body: { product_code, app_code }
+      });
+      if (error) {
+        let detail = error.message || "Checkout could not be started.";
+        try {
+          if (error.context && typeof error.context.json === "function") {
+            const body = await error.context.json();
+            if (body && body.error) detail = body.error;
+          }
+        } catch (_) {}
+        throw new Error(detail);
+      }
+      if (!data || typeof data.url !== "string" || !data.url.startsWith("https://checkout.stripe.com/")) {
+        throw new Error((data && data.error) || "Stripe did not return a valid checkout link.");
+      }
+      window.location.assign(data.url);
+    } catch (error) {
+      message.textContent = error.message || "Checkout could not be started. Please try again.";
+      message.className = "plan-notice";
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  });
+});
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function setMessage(element, message, type = "") {
+  element.textContent = message || "";
+  element.className = "portal-message" + (type ? " " + type : "");
+}
+
+function showAuthMode(mode) {
+  const login = mode === "login";
+  byId("portal-login-form").classList.toggle("hidden", !login);
+  byId("portal-signup-form").classList.toggle("hidden", login);
+  document.querySelectorAll("[data-auth-mode]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.authMode === mode);
+  });
+  byId("auth-heading").textContent = login ? "Welcome back." : "Create your Patronus account.";
+  setMessage(authMessage, "");
+}
+
+document.querySelectorAll("[data-auth-mode]").forEach((button) => {
+  button.addEventListener("click", () => showAuthMode(button.dataset.authMode));
+});
+
+function productName(code) {
+  return ({
+    singular: "Patronus Singular",
+    creative_cloud: "Patronus Creative Cloud",
+    enterprise: "Patronus Enterprise"
+  })[code] || code;
+}
+
+function appName(code) {
+  return ({
+    designcraft: "Patronus Design",
+    photocraft: "Patronus Photo",
+    pdfcraft: "Patronus PDF"
+  })[code] || code;
+}
+
+function activeApps(licenses) {
+  const enabled = new Set();
+  for (const license of licenses) {
+    if (license.status !== "active") continue;
+    if (license.product_code === "singular" && license.app_code) enabled.add(license.app_code);
+    if (license.product_code === "creative_cloud" || license.product_code === "enterprise") {
+      ["designcraft", "photocraft", "pdfcraft"].forEach((app) => enabled.add(app));
+    }
+  }
+  return enabled;
+}
+
+function renderAppAccess(licenses) {
+  const enabled = activeApps(licenses);
+  const apps = [
+    ["designcraft", "Patronus Design", "Vector & identity tools", "green"],
+    ["photocraft", "Patronus Photo", "Image & colour tools", "blue"],
+    ["pdfcraft", "Patronus PDF", "Editorial & documents", "red"]
+  ];
+  byId("portal-app-access").innerHTML = apps.map(([code, name, description, color]) => {
+    const allowed = enabled.has(code);
+    return '<div class="portal-app ' + (allowed ? "enabled" : "") + '">' +
+      '<span class="tile-icon ' + color + '">' + (code === "designcraft" ? "◇" : code === "photocraft" ? "◉" : "▤") + '</span>' +
+      '<strong>' + name + '</strong><small>' + description + '</small>' +
+      '<span class="portal-app-status">' + (allowed ? "ACTIVE ACCESS" : "NOT INCLUDED") + '</span></div>';
+  }).join("");
+}
+
+function renderOwnLicenses(licenses) {
+  if (!licenses.length) {
+    byId("portal-own-licenses").innerHTML = '<p class="portal-muted portal-small">No licences have been assigned to this account yet.</p>';
+    return;
+  }
+  byId("portal-own-licenses").innerHTML = licenses.map((license) => {
+    const detail = license.product_code === "singular" ? "Includes " + appName(license.app_code) : "Includes all three Patronus apps";
+    return '<div class="portal-license"><div class="portal-license-main"><b>' + escapeHtml(productName(license.product_code)) + '</b>' +
+      '<span class="portal-license-key">' + escapeHtml(license.license_key || "Licence key not generated") + '</span><div class="portal-muted portal-small" style="margin-top:4px">' + escapeHtml(detail) + '</div></div>' +
+      '<span class="portal-status ' + escapeHtml(license.status) + '">' + escapeHtml(license.status.toUpperCase()) + '</span></div>';
+  }).join("");
+}
+
+async function loadCustomerData(user) {
+  const [profileResult, licenseResult] = await Promise.all([
+    supabase.from("patronus_profiles").select("full_name,is_admin").eq("user_id", user.id).maybeSingle(),
+    supabase.from("patronus_licenses").select("id,product_code,app_code,license_key,status,assigned_at").eq("user_id", user.id).order("assigned_at", { ascending: false })
+  ]);
+  if (profileResult.error) throw profileResult.error;
+  if (licenseResult.error) throw licenseResult.error;
+  const profile = profileResult.data || {};
+  const licenses = licenseResult.data || [];
+  byId("portal-welcome-title").textContent = profile.full_name ? "Welcome, " + profile.full_name : "Your Patronus account";
+  byId("portal-user-email").textContent = user.email || "";
+  byId("portal-profile-name").textContent = profile.full_name || "Not provided";
+  byId("portal-profile-email").textContent = user.email || "—";
+  byId("portal-account-type").textContent = profile.is_admin ? "Administrator" : "Customer";
+  renderAppAccess(licenses);
+  renderOwnLicenses(licenses);
+  byId("portal-admin").classList.toggle("hidden", !profile.is_admin);
+  if (profile.is_admin) await loadAdminData();
+}
+
+async function adminAction(action, payload = {}) {
+  const { data, error } = await supabase.functions.invoke("Patronus-admin", {
+    body: { action, ...payload }
+  });
+  if (error) {
+    let message = error.message || "Administrator request failed.";
+    try {
+      if (error.context && typeof error.context.json === "function") {
+        const body = await error.context.json();
+        if (body && body.error) message = body.error;
+      }
+    } catch (_) {}
+    throw new Error(message);
+  }
+  if (data && data.error) throw new Error(data.error);
+  return data;
+}
+
+function renderCustomers(customers) {
+  byId("portal-customer-select").innerHTML = '<option value="">Choose a customer…</option>' + customers.map((customer) =>
+    '<option value="' + escapeHtml(customer.user_id) + '">' +
+    escapeHtml(customer.full_name || customer.email || "Patronus customer") +
+    (customer.email ? " — " + escapeHtml(customer.email) : "") + '</option>'
+  ).join("");
+  byId("portal-admin-customers").innerHTML = customers.length ? customers.map((customer) =>
+    '<div class="portal-customer"><b>' + escapeHtml(customer.full_name || "Patronus customer") +
+    (customer.is_admin ? ' <span class="portal-admin-tag">ADMIN</span>' : '') +
+    '</b><small>' + escapeHtml(customer.email || "Email unavailable") + '</small></div>'
+  ).join("") : '<p class="portal-muted portal-small">No customer accounts found.</p>';
+}
+
+function renderAdminLicenses(licenses) {
+  byId("portal-admin-licenses").innerHTML = licenses.length ? licenses.map((license) => {
+    const target = adminCustomers.find((customer) => customer.user_id === license.user_id);
+    const customerLabel = target ? (target.full_name || target.email || target.user_id) : license.user_id;
+    return '<div class="portal-admin-license"><div><b>' + escapeHtml(productName(license.product_code)) +
+      ' · ' + escapeHtml(license.app_code ? appName(license.app_code) : "All apps") + '</b>' +
+      '<small>' + escapeHtml(customerLabel) + ' · ' + escapeHtml(license.license_key || "No key") +
+      '</small><div style="margin-top:6px"><span class="portal-status ' + escapeHtml(license.status) + '">' + escapeHtml(license.status.toUpperCase()) + '</span></div></div>' +
+      '<div class="portal-license-actions"><select aria-label="New licence status" data-status-for="' + escapeHtml(license.id) + '">' +
+      ["active", "suspended", "revoked"].map((status) => '<option value="' + status + '"' + (license.status === status ? " selected" : "") + '>' + status + '</option>').join("") +
+      '</select><button class="btn" type="button" data-save-license="' + escapeHtml(license.id) + '">Save</button></div></div>';
+  }).join("") : '<p class="portal-muted portal-small">No licences have been assigned yet.</p>';
+
+  byId("portal-admin-licenses").querySelectorAll("[data-save-license]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const id = button.dataset.saveLicense;
+      const select = byId("portal-admin-licenses").querySelector('[data-status-for="' + CSS.escape(id) + '"]');
+      button.disabled = true;
+      try {
+        await adminAction("update_license_status", { license_id: id, status: select.value });
+        await loadAdminData();
+        await loadCustomerData(currentUser);
+        showPortalToast("Licence status updated.");
+      } catch (error) {
+        showPortalToast("Could not update licence: " + error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+}
+
+async function loadAdminData() {
+  const [customerData, licenseData] = await Promise.all([
+    adminAction("list_customers"),
+    adminAction("list_licenses")
+  ]);
+  adminCustomers = customerData.customers || [];
+  adminLicenses = licenseData.licenses || [];
+  renderCustomers(adminCustomers);
+  renderAdminLicenses(adminLicenses);
+}
+
+async function showSession(user) {
+  currentUser = user;
+  authView.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  byId("portal-admin").classList.add("hidden");
+  byId("portal-app-access").innerHTML = '<p class="portal-muted portal-small">Loading your application access…</p>';
+  byId("portal-own-licenses").innerHTML = '<p class="portal-muted portal-small">Loading licences…</p>';
+  try {
+    await loadCustomerData(user);
+  } catch (error) {
+    console.error("Patronus account loading failed:", error);
+    byId("portal-app-access").innerHTML = '<p class="portal-message error">We could not load your account data. Please refresh or sign in again.</p>';
+    byId("portal-own-licenses").innerHTML = "";
+  }
+}
+
+function showSignedOut() {
+  currentUser = null;
+  dashboard.classList.add("hidden");
+  authView.classList.remove("hidden");
+}
+
+byId("portal-login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  setMessage(authMessage, "Signing in…");
+  const email = byId("portal-login-email").value.trim();
+  const password = byId("portal-login-password").value;
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) setMessage(authMessage, error.message, "error");
+  else if (data.user) {
+    setMessage(authMessage, "");
+    await showSession(data.user);
+  }
+});
+
+byId("portal-signup-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  setMessage(authMessage, "Creating your account…");
+  const full_name = byId("portal-signup-name").value.trim();
+  const email = byId("portal-signup-email").value.trim();
+  const password = byId("portal-signup-password").value;
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name },
+      emailRedirectTo: window.location.origin + window.location.pathname
+    }
+  });
+  if (error) setMessage(authMessage, error.message, "error");
+  else if (data.session && data.user) {
+    setMessage(authMessage, "Account created. Welcome to Patronus.", "success");
+    await showSession(data.user);
+  } else {
+    setMessage(authMessage, "Account created. Please check your email to confirm your address, then sign in.", "success");
+    showAuthMode("login");
+  }
+});
+
+byId("portal-forgot").addEventListener("click", async () => {
+  const email = byId("portal-login-email").value.trim();
+  if (!email) {
+    setMessage(authMessage, "Enter your email address first, then choose password reset.", "error");
+    return;
+  }
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  setMessage(authMessage, error ? error.message : "If that account exists, a password reset email has been sent.", error ? "error" : "success");
+});
+
+byId("portal-signout").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  showSignedOut();
+});
+
+byId("portal-product-select").addEventListener("change", () => {
+  byId("portal-app-select-wrap").classList.toggle("hidden", byId("portal-product-select").value !== "singular");
+});
+
+byId("portal-assign-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const message = byId("portal-assign-message");
+  const product_code = byId("portal-product-select").value;
+  const payload = {
+    user_id: byId("portal-customer-select").value,
+    product_code
+  };
+  if (product_code === "singular") payload.app_code = byId("portal-app-select").value;
+  if (!payload.user_id) {
+    setMessage(message, "Choose a customer account first.", "error");
+    return;
+  }
+  setMessage(message, "Assigning licence…");
+  try {
+    await adminAction("assign_license", payload);
+    setMessage(message, "Licence assigned successfully.", "success");
+    await loadAdminData();
+    await loadCustomerData(currentUser);
+  } catch (error) {
+    setMessage(message, error.message, "error");
+  }
+});
+
+byId("portal-refresh-admin").addEventListener("click", async () => {
+  try {
+    await loadAdminData();
+    showPortalToast("Administrator data refreshed.");
+  } catch (error) {
+    showPortalToast("Could not refresh administrator data: " + error.message);
+  }
+});
+
+byId("portal-test-zoho").addEventListener("click", async () => {
+  const button = byId("portal-test-zoho");
+  const result = byId("portal-zoho-result");
+  button.disabled = true;
+  result.textContent = "Checking Zoho connection…";
+  result.className = "portal-message";
+  try {
+    const { data, error } = await supabase.functions.invoke("zoho-test-connection", { method: "GET" });
+    if (error) {
+      let message = error.message || "Zoho connection test failed.";
+      try {
+        if (error.context && typeof error.context.json === "function") {
+          const body = await error.context.json();
+          if (body && body.error) message = body.error;
+        }
+      } catch (_) {}
+      throw new Error(message);
+    }
+    if (!data || !data.connected) throw new Error((data && data.error) || "Zoho connection test failed.");
+    const organisations = (data.organizations || []).map((org) => (org.name || "Zoho organisation") + (org.currency_code ? " (" + org.currency_code + ")" : ""));
+    result.textContent = "Connected successfully. " + (organisations.length ? "Organisation: " + organisations.join(", ") : "Zoho returned no organisation names.");
+    result.className = "portal-message success";
+  } catch (error) {
+    result.textContent = "Connection test failed: " + error.message;
+    result.className = "portal-message error";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT" || !session) {
+    showSignedOut();
+  } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+    queueMicrotask(() => showSession(session.user));
+  }
+});
+
+const { data: initialSession } = await supabase.auth.getSession();
+if (initialSession.session) await showSession(initialSession.session.user);
+</script>
+</body>
+</html>
