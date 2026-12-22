@@ -1838,6 +1838,310 @@ img { max-width: 100%; }
   align-items: center;
 }
 
+.portal-license-assignee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.portal-license-assignee strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.portal-org-section {
+  margin-top: 20px;
+}
+
+.portal-org-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portal-org-domain-note {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.portal-org-list {
+  margin-top: 16px;
+}
+
+.portal-org-license {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.portal-org-license:last-child {
+  border-bottom: 0;
+}
+
+.portal-org-license-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.portal-org-license-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.portal-reassign-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.portal-domain-field {
+  display: inline-flex;
+  align-items: stretch;
+  flex: 1 1 260px;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 160ms var(--ease);
+}
+
+.portal-domain-field:focus-within {
+  border-color: var(--ink);
+}
+
+.portal-domain-field input {
+  flex: 1 1 120px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+}
+
+.portal-domain-lock {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-left: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.portal-reassign-error {
+  width: 100%;
+  font-size: 12px;
+  color: var(--pdf);
+  margin: 0;
+}
+
+.portal-launcher-section {
+  margin-top: 20px;
+}
+
+.portal-launcher-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.portal-launcher-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: radial-gradient(circle at 30% 25%, rgba(245, 246, 248, 0.14), rgba(13, 15, 21, 0.92));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 6px;
+}
+
+.portal-launcher-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.portal-launcher-version {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+
+.portal-launcher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.portal-launcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portal-launcher-btn-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.portal-launcher-locked {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.portal-security-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.portal-change-pw-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.portal-change-pw-form input {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 9px 11px;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+}
+
+.portal-change-pw-form input:focus {
+  border-color: var(--ink);
+}
+
+.portal-change-pw-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.portal-billing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.portal-billing-sublabel {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.portal-billing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.portal-billing-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 12.5px;
+}
+
+.portal-billing-item-info {
+  min-width: 0;
+}
+
+.portal-billing-item-info b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.portal-billing-item-info span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+  margin-top: 2px;
+}
+
+.portal-billing-item-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.portal-status.paid { color: var(--design); background: rgba(76, 224, 122, 0.12); }
+.portal-status.past_due,
+.portal-status.pending,
+.portal-status.created { color: #f0c879; background: rgba(240, 200, 121, 0.14); }
+.portal-status.canceled { color: var(--ink-muted); background: rgba(255, 255, 255, 0.06); }
+
 .portal-license-actions select {
   max-width: 130px;
   background: var(--bg);
@@ -2608,24 +2912,24 @@ img { max-width: 100%; }
           <div class="plan-kicker">Choose One App</div>
           <h3>Patronus Singular</h3>
           <div class="plan-price-row">
-            <span class="plan-price">£19.99</span>
+            <span class="plan-price" id="singular-plan-price">£19.99</span>
             <span class="plan-period">/ month</span>
           </div>
-          <p class="plan-summary">One Patronus app of your choice.</p>
+          <p class="plan-summary">One Patronus app of your choice. Design &amp; Photo £19.99/mo · PDF £9.99/mo.</p>
           <label class="field" style="margin:0 0 18px">
             <span class="field-row">Choose your app</span>
             <select id="singular-app-choice" class="checkout-app-select">
-              <option value="designcraft">Patronus Design</option>
-              <option value="photocraft">Patronus Photo</option>
-              <option value="pdfcraft">Patronus PDF</option>
+              <option value="designcraft">Patronus Design — £19.99/mo</option>
+              <option value="photocraft">Patronus Photo — £19.99/mo</option>
+              <option value="pdfcraft">Patronus PDF — £9.99/mo</option>
             </select>
           </label>
           <ul class="plan-list">
-            <li>Choose Patronus Design, Patronus Photo, or Patronus PDF</li>
+            <li>Choose Patronus Design (£19.99), Patronus Photo (£19.99), or Patronus PDF (£9.99)</li>
             <li>Access to your selected specialist application</li>
             <li>Ideal for focused creative work</li>
           </ul>
-          <button type="button" class="btn" data-checkout-product="singular">Subscribe to Singular</button>
+          <button type="button" class="btn" id="singular-checkout-btn" data-checkout-product="singular">Subscribe to Singular</button>
         </article>
 
         <article class="plan-card featured">
@@ -2723,6 +3027,18 @@ img { max-width: 100%; }
         <button class="btn btn-sm" id="portal-signout" type="button">Sign out</button>
       </div>
 
+      <section id="portal-password-setup" class="portal-card hidden" style="margin-bottom:20px" aria-label="Set your account password">
+        <div class="portal-eyebrow">COMPLETE YOUR ACCOUNT</div>
+        <h3 style="margin:6px 0 4px">Set your Patronus password</h3>
+        <p class="portal-muted portal-small" style="margin:0 0 14px">Your organisation assigned you a Patronus licence. Choose a password so you can sign in anytime on the web and in Patronus apps.</p>
+        <form id="portal-password-setup-form" class="portal-reassign-form" style="margin:0">
+          <input id="portal-new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="New password (8+ characters)" style="flex:1 1 200px;min-width:0;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface);padding:9px 12px;font-size:13.5px;color:var(--ink)">
+          <input id="portal-confirm-password" type="password" minlength="8" autocomplete="new-password" required placeholder="Confirm password" style="flex:1 1 200px;min-width:0;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface);padding:9px 12px;font-size:13.5px;color:var(--ink)">
+          <button type="submit" class="btn btn-primary btn-sm" id="portal-save-password-btn">Save password</button>
+          <p class="portal-message" id="portal-password-setup-message" role="status" aria-live="polite" style="width:100%;margin:0"></p>
+        </form>
+      </section>
+
       <div class="portal-grid">
         <section class="portal-card">
           <div class="portal-card-head">
@@ -2746,9 +3062,81 @@ img { max-width: 100%; }
           <div class="portal-detail"><span>Name</span><b id="portal-profile-name">—</b></div>
           <div class="portal-detail"><span>Email</span><b id="portal-profile-email">—</b></div>
           <div class="portal-detail"><span>Account type</span><b id="portal-account-type">Customer</b></div>
-          <div class="portal-note">Billing and invoices will be available here once secure checkout is connected. No payment details are collected on this page.</div>
+          <div class="portal-detail hidden" id="portal-profile-org-row"><span>Organisation</span><b id="portal-profile-org">—</b></div>
+
+          <div class="portal-divider"></div>
+          <h4>Password &amp; security</h4>
+          <p class="portal-muted portal-small" style="margin:4px 0 0">Update your password directly or send yourself a reset email.</p>
+          <div class="portal-security-actions">
+            <button type="button" class="btn btn-sm" id="portal-toggle-password-btn">Change password</button>
+            <button type="button" class="btn btn-sm" id="portal-send-reset-btn">Email reset link</button>
+          </div>
+          <form id="portal-change-password-form" class="portal-change-pw-form hidden" novalidate>
+            <input id="portal-account-new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="New password (8+ characters)">
+            <input id="portal-account-confirm-password" type="password" minlength="8" autocomplete="new-password" required placeholder="Confirm new password">
+            <div class="portal-change-pw-btns">
+              <button type="submit" class="btn btn-primary btn-sm" id="portal-account-save-pw">Update password</button>
+              <button type="button" class="btn btn-sm" id="portal-account-cancel-pw">Cancel</button>
+            </div>
+          </form>
+          <p class="portal-message" id="portal-account-pw-message" role="status" aria-live="polite"></p>
+
+          <div class="portal-divider"></div>
+          <div class="portal-billing-head">
+            <h4 style="margin:0">Billing &amp; invoices</h4>
+            <button type="button" class="btn btn-sm" id="portal-refresh-billing">Refresh</button>
+          </div>
+          <p class="portal-muted portal-small" style="margin:4px 0 0">Synced with your Stripe subscriptions and Zoho invoices.</p>
+          <div class="portal-billing-sublabel">Subscriptions</div>
+          <div id="portal-billing-list" class="portal-billing-list"><p class="portal-muted portal-small" style="margin:0">Loading billing…</p></div>
+          <div class="portal-billing-sublabel">Invoices</div>
+          <div id="portal-invoices-list" class="portal-billing-list"><p class="portal-muted portal-small" style="margin:0">Loading invoices…</p></div>
+          <p class="portal-message" id="portal-billing-message" role="status" aria-live="polite"></p>
         </aside>
       </div>
+
+      <section id="portal-launcher-section" class="portal-card portal-launcher-section hidden" aria-label="Patronus Launcher download">
+        <div class="portal-card-head">
+          <div class="portal-launcher-brand">
+            <span class="portal-launcher-icon">
+              <img src="/assets/logos/patronus-silver-shield.png" alt="Patronus Launcher">
+            </span>
+            <div>
+              <div class="portal-eyebrow">SOFTWARE DOWNLOADS</div>
+              <h3>Patronus Launcher</h3>
+            </div>
+          </div>
+          <span class="portal-launcher-version" id="portal-launcher-version">Checking access…</span>
+        </div>
+
+        <div id="portal-launcher-unlocked" class="hidden">
+          <p class="portal-muted portal-small" style="margin:10px 0 0">Download the Patronus Launcher to install, update, and access your licensed Patronus desktop applications and new releases.</p>
+          <div id="portal-launcher-actions" class="portal-launcher-actions"></div>
+          <p class="portal-message" id="portal-launcher-message" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="portal-launcher-locked" class="portal-launcher-locked hidden">
+          <p class="portal-muted portal-small" style="margin:0">An active Patronus licence is required to download the Patronus Launcher and applications.</p>
+          <a href="#pricing" class="btn btn-sm">View plans</a>
+        </div>
+      </section>
+
+      <section id="portal-org-admin" class="portal-card portal-org-section hidden" aria-label="Organisation licence management">
+        <div class="portal-card-head">
+          <div>
+            <div class="portal-eyebrow">ORGANISATION LICENCE MANAGEMENT</div>
+            <h3 id="portal-org-name">Organisation licences</h3>
+          </div>
+          <div class="portal-org-badges">
+            <span class="portal-org-domain-note" id="portal-org-domain-note"></span>
+            <span class="portal-admin-tag">ORG ADMIN</span>
+            <button type="button" class="btn btn-sm" id="portal-refresh-org">Refresh</button>
+          </div>
+        </div>
+        <p class="portal-muted portal-small" style="margin:8px 0 0">Review each licence in your organisation and reassign it to another member using your verified company email domain.</p>
+        <div id="portal-org-licenses" class="portal-org-list"><p class="portal-muted portal-small">Loading organisation licences…</p></div>
+        <p class="portal-message" id="portal-org-message" role="status" aria-live="polite"></p>
+      </section>
 
       <section id="portal-admin" class="portal-card portal-admin hidden">
         <div class="portal-card-head">
@@ -2768,16 +3156,16 @@ img { max-width: 100%; }
               <select id="portal-customer-select" required><option value="">Loading customers…</option></select>
               <label for="portal-product-select">Package</label>
               <select id="portal-product-select" required>
-                <option value="singular">Patronus Singular — £19.99</option>
+                <option value="singular">Patronus Singular — £9.99 / £19.99</option>
                 <option value="creative_cloud">Patronus Creative Cloud — £29.99</option>
                 <option value="enterprise">Patronus Enterprise — £39.99</option>
               </select>
               <div id="portal-app-select-wrap">
                 <label for="portal-app-select">Singular application</label>
                 <select id="portal-app-select">
-                  <option value="designcraft">Patronus Design</option>
-                  <option value="photocraft">Patronus Photo</option>
-                  <option value="pdfcraft">Patronus PDF</option>
+                  <option value="designcraft">Patronus Design (£19.99/mo)</option>
+                  <option value="photocraft">Patronus Photo (£19.99/mo)</option>
+                  <option value="pdfcraft">Patronus PDF (£9.99/mo)</option>
                 </select>
               </div>
               <button class="btn btn-primary portal-submit" type="submit">Assign licence <span>→</span></button>
@@ -3408,8 +3796,17 @@ const authView = byId("portal-auth");
 const dashboard = byId("portal-dashboard");
 const authMessage = byId("portal-auth-message");
 let currentUser = null;
+let currentOrg = null;
+let orgLicenses = [];
 let adminCustomers = [];
 let adminLicenses = [];
+const initialHashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+const initialSearchParams = new URLSearchParams(window.location.search);
+let needsPasswordSetup =
+  initialHashParams.get("type") === "invite" ||
+  initialHashParams.get("type") === "recovery" ||
+  initialSearchParams.get("type") === "invite" ||
+  initialSearchParams.get("type") === "recovery";
 
 function showPortalToast(msg) {
   const el = byId("toast");
@@ -3418,6 +3815,24 @@ function showPortalToast(msg) {
   el.classList.add("show");
   clearTimeout(showPortalToast.timer);
   showPortalToast.timer = setTimeout(() => el.classList.remove("show"), 3600);
+}
+
+function syncSingularPlanPrice() {
+  const select = byId("singular-app-choice");
+  const priceEl = byId("singular-plan-price");
+  const btn = byId("singular-checkout-btn");
+  if (!select || !priceEl) return;
+  const isPdf = select.value === "pdfcraft";
+  priceEl.textContent = isPdf ? "£9.99" : "£19.99";
+  if (btn) {
+    btn.textContent = isPdf ? "Subscribe to Patronus PDF" : "Subscribe to Singular";
+  }
+}
+
+const singularChoiceEl = byId("singular-app-choice");
+if (singularChoiceEl) {
+  singularChoiceEl.addEventListener("change", syncSingularPlanPrice);
+  syncSingularPlanPrice();
 }
 
 // Secure Stripe Checkout (test mode). Customers must sign in before checkout.
@@ -3555,37 +3970,756 @@ function renderAppAccess(licenses) {
 }
 
 function renderOwnLicenses(licenses) {
+  const container = byId("portal-own-licenses");
+  container.textContent = "";
   if (!licenses.length) {
-    byId("portal-own-licenses").innerHTML = '<p class="portal-muted portal-small">No licences have been assigned to this account yet.</p>';
+    const empty = document.createElement("p");
+    empty.className = "portal-muted portal-small";
+    empty.textContent = "No licences have been assigned to this account yet.";
+    container.appendChild(empty);
     return;
   }
-  byId("portal-own-licenses").innerHTML = licenses.map((license) => {
+  licenses.forEach((license) => {
     const detail = license.product_code === "singular" ? "Includes " + appName(license.app_code) : "Includes all three Patronus apps";
-    return '<div class="portal-license"><div class="portal-license-main">' +
-      '<div class="portal-license-head">' + renderLicenseIcons(license) + '<b>' + escapeHtml(productName(license.product_code)) + '</b></div>' +
-      '<span class="portal-license-key">' + escapeHtml(license.license_key || "Licence key not generated") + '</span><div class="portal-muted portal-small" style="margin-top:4px">' + escapeHtml(detail) + '</div></div>' +
-      '<span class="portal-status ' + escapeHtml(license.status) + '">' + escapeHtml(license.status.toUpperCase()) + '</span></div>';
-  }).join("");
+    const assignedEmail = license.assigned_email || (currentUser && currentUser.email) || "";
+
+    const row = document.createElement("div");
+    row.className = "portal-license";
+
+    const main = document.createElement("div");
+    main.className = "portal-license-main";
+
+    const head = document.createElement("div");
+    head.className = "portal-license-head";
+    head.appendChild(buildLicenseIconsNode(license));
+    const title = document.createElement("b");
+    title.textContent = productName(license.product_code);
+    head.appendChild(title);
+    main.appendChild(head);
+
+    const keySpan = document.createElement("span");
+    keySpan.className = "portal-license-key";
+    keySpan.textContent = license.license_key || "Licence key not generated";
+    main.appendChild(keySpan);
+
+    if (assignedEmail) {
+      const assignee = document.createElement("div");
+      assignee.className = "portal-license-assignee";
+      const label = document.createElement("span");
+      label.textContent = "Assigned to";
+      const emailEl = document.createElement("strong");
+      emailEl.textContent = assignedEmail;
+      assignee.appendChild(label);
+      assignee.appendChild(emailEl);
+      main.appendChild(assignee);
+    }
+
+    const detailEl = document.createElement("div");
+    detailEl.className = "portal-muted portal-small";
+    detailEl.style.marginTop = "4px";
+    detailEl.textContent = detail;
+    main.appendChild(detailEl);
+
+    const status = document.createElement("span");
+    status.className = "portal-status " + String(license.status || "").replace(/[^a-z0-9_-]/gi, "");
+    status.textContent = String(license.status || "").toUpperCase();
+
+    row.appendChild(main);
+    row.appendChild(status);
+    container.appendChild(row);
+  });
+}
+
+function buildLicenseIconsNode(license) {
+  const codes = license.product_code === "singular" && license.app_code
+    ? [license.app_code]
+    : ["designcraft", "photocraft", "pdfcraft"];
+  const wrap = document.createElement("span");
+  wrap.className = "portal-license-icons";
+  codes.forEach((code) => {
+    const badge = document.createElement("span");
+    badge.className = "portal-license-icon";
+    badge.title = appName(code);
+    const img = document.createElement("img");
+    img.src = appIconSrc(code);
+    img.alt = appName(code);
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    badge.appendChild(img);
+    wrap.appendChild(badge);
+  });
+  return wrap;
+}
+
+function renderOrgLicenses(licenses, org) {
+  const container = byId("portal-org-licenses");
+  const orgMsg = byId("portal-org-message");
+  setMessage(orgMsg, "");
+  container.textContent = "";
+
+  if (!licenses.length) {
+    const empty = document.createElement("p");
+    empty.className = "portal-muted portal-small";
+    empty.textContent = "No licences are currently linked to this organisation.";
+    container.appendChild(empty);
+    return;
+  }
+
+  const allowedDomain = String((org && org.allowed_domain) || "").trim().toLowerCase();
+
+  licenses.forEach((license) => {
+    const item = document.createElement("div");
+    item.className = "portal-org-license";
+
+    const top = document.createElement("div");
+    top.className = "portal-org-license-top";
+
+    const main = document.createElement("div");
+    main.className = "portal-license-main";
+
+    const head = document.createElement("div");
+    head.className = "portal-license-head";
+    head.appendChild(buildLicenseIconsNode(license));
+    const title = document.createElement("b");
+    title.textContent = productName(license.product_code) + (license.product_code === "singular" && license.app_code ? " · " + appName(license.app_code) : "");
+    head.appendChild(title);
+    main.appendChild(head);
+
+    const keySpan = document.createElement("span");
+    keySpan.className = "portal-license-key";
+    keySpan.textContent = license.license_key || "Licence key not generated";
+    main.appendChild(keySpan);
+
+    const assignee = document.createElement("div");
+    assignee.className = "portal-license-assignee";
+    const assigneeLabel = document.createElement("span");
+    assigneeLabel.textContent = "Assigned to";
+    const assigneeEmail = document.createElement("strong");
+    assigneeEmail.textContent = license.assigned_email || "Unassigned";
+    assignee.appendChild(assigneeLabel);
+    assignee.appendChild(assigneeEmail);
+
+    const linkState = document.createElement("span");
+    linkState.className = "portal-muted";
+    linkState.textContent = license.user_id ? "· Account linked" : (license.assigned_email ? "· Pending sign-up" : "");
+    if (linkState.textContent) assignee.appendChild(linkState);
+    main.appendChild(assignee);
+
+    const controls = document.createElement("div");
+    controls.className = "portal-org-license-controls";
+
+    const status = document.createElement("span");
+    status.className = "portal-status " + String(license.status || "").replace(/[^a-z0-9_-]/gi, "");
+    status.textContent = String(license.status || "").toUpperCase();
+    controls.appendChild(status);
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn btn-sm";
+    editBtn.textContent = "Change email";
+    if (license.status === "revoked" || !allowedDomain) {
+      editBtn.disabled = true;
+      editBtn.title = license.status === "revoked" ? "Revoked licences cannot be reassigned" : "Organisation domain not configured";
+    }
+    controls.appendChild(editBtn);
+
+    top.appendChild(main);
+    top.appendChild(controls);
+    item.appendChild(top);
+
+    const form = document.createElement("form");
+    form.className = "portal-reassign-form hidden";
+    form.noValidate = true;
+
+    const domainField = document.createElement("div");
+    domainField.className = "portal-domain-field";
+
+    const localInput = document.createElement("input");
+    localInput.type = "text";
+    localInput.autocomplete = "off";
+    localInput.spellcheck = false;
+    localInput.placeholder = "colleague";
+    localInput.setAttribute("aria-label", "Colleague email username before @" + allowedDomain);
+    if (license.assigned_email && license.assigned_email.toLowerCase().endsWith("@" + allowedDomain)) {
+      localInput.value = license.assigned_email.slice(0, -(allowedDomain.length + 1));
+    }
+
+    const domainLock = document.createElement("span");
+    domainLock.className = "portal-domain-lock";
+    domainLock.textContent = "@" + allowedDomain;
+
+    domainField.appendChild(localInput);
+    domainField.appendChild(domainLock);
+
+    const saveBtn = document.createElement("button");
+    saveBtn.type = "submit";
+    saveBtn.className = "btn btn-primary btn-sm";
+    saveBtn.textContent = "Save email";
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "btn btn-sm";
+    cancelBtn.textContent = "Cancel";
+
+    const errText = document.createElement("p");
+    errText.className = "portal-reassign-error hidden";
+
+    form.appendChild(domainField);
+    form.appendChild(saveBtn);
+    form.appendChild(cancelBtn);
+    form.appendChild(errText);
+    item.appendChild(form);
+
+    editBtn.addEventListener("click", () => {
+      const opening = form.classList.contains("hidden");
+      form.classList.toggle("hidden", !opening);
+      errText.classList.add("hidden");
+      errText.textContent = "";
+      if (opening) localInput.focus();
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      form.classList.add("hidden");
+      errText.classList.add("hidden");
+      errText.textContent = "";
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errText.classList.add("hidden");
+      errText.textContent = "";
+
+      let raw = localInput.value.trim().toLowerCase();
+      if (raw.includes("@")) {
+        const parts = raw.split("@");
+        if (parts.length !== 2 || parts[1] !== allowedDomain) {
+          errText.textContent = "Email must belong to your organisation domain (@" + allowedDomain + ").";
+          errText.classList.remove("hidden");
+          return;
+        }
+        raw = parts[0];
+        localInput.value = raw;
+      }
+
+      if (!raw || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/i.test(raw) || raw.startsWith(".") || raw.endsWith(".") || raw.includes("..")) {
+        errText.textContent = "Enter a valid username before @" + allowedDomain + ".";
+        errText.classList.remove("hidden");
+        return;
+      }
+
+      const fullEmail = raw + "@" + allowedDomain;
+      if (fullEmail === String(license.assigned_email || "").trim().toLowerCase()) {
+        form.classList.add("hidden");
+        return;
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving…";
+      try {
+        let invited = false;
+        const { data: fnData, error: fnError } = await supabase.functions.invoke("org-reassign-license", {
+          body: {
+            license_id: license.id,
+            new_email: fullEmail
+          }
+        });
+
+        if (fnError) {
+          let fnStatus = fnError.context && typeof fnError.context.status === "number" ? fnError.context.status : 0;
+          let fnMessage = fnError.message || "";
+          try {
+            if (fnError.context && typeof fnError.context.json === "function") {
+              const body = await fnError.context.json();
+              if (body && body.error) fnMessage = body.error;
+            }
+          } catch (_) {}
+
+          const notDeployed = fnStatus === 404 || /Failed to send a request to the Edge Function/i.test(fnMessage);
+          if (notDeployed) {
+            const { error: rpcError } = await supabase.rpc("org_reassign_license", {
+              p_license_id: license.id,
+              p_new_email: fullEmail
+            });
+            if (rpcError) throw rpcError;
+          } else {
+            throw new Error(fnMessage || "Could not reassign licence.");
+          }
+        } else if (fnData && fnData.error) {
+          throw new Error(fnData.error);
+        } else if (fnData && fnData.invited) {
+          invited = true;
+        }
+
+        showPortalToast(
+          invited
+            ? "Account created & invite sent to " + fullEmail + ". Licence reassigned."
+            : "Licence reassigned to " + fullEmail + "."
+        );
+        await loadCustomerData(currentUser);
+      } catch (error) {
+        errText.textContent = error.message || "Could not reassign licence.";
+        errText.classList.remove("hidden");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save email";
+      }
+    });
+
+    container.appendChild(item);
+  });
+}
+
+async function loadOrgData(org) {
+  const container = byId("portal-org-licenses");
+  const orgMsg = byId("portal-org-message");
+  setMessage(orgMsg, "");
+  try {
+    const { data, error } = await supabase.rpc("org_list_licenses");
+    if (error) throw error;
+    orgLicenses = Array.isArray(data) ? data : [];
+    renderOrgLicenses(orgLicenses, org);
+  } catch (error) {
+    container.textContent = "";
+    setMessage(orgMsg, error.message || "Could not load organisation licences.", "error");
+  }
+}
+
+async function fetchProfileCompat(userId) {
+  const primary = await supabase
+    .from("patronus_profiles")
+    .select("full_name,is_admin,organization_id,org_role")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (!primary.error) return primary.data || {};
+  if (primary.error.code === "42703" || /column/i.test(primary.error.message || "")) {
+    const fallback = await supabase
+      .from("patronus_profiles")
+      .select("full_name,is_admin")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (fallback.error) throw fallback.error;
+    return fallback.data || {};
+  }
+  throw primary.error;
+}
+
+async function fetchOwnLicensesCompat(userId) {
+  const primary = await supabase
+    .from("patronus_licenses")
+    .select("id,product_code,app_code,license_key,status,assigned_at,assigned_email,organization_id")
+    .eq("user_id", userId)
+    .order("assigned_at", { ascending: false });
+  if (!primary.error) return primary.data || [];
+  if (primary.error.code === "42703" || /column/i.test(primary.error.message || "")) {
+    const fallback = await supabase
+      .from("patronus_licenses")
+      .select("id,product_code,app_code,license_key,status,assigned_at")
+      .eq("user_id", userId)
+      .order("assigned_at", { ascending: false });
+    if (fallback.error) throw fallback.error;
+    return fallback.data || [];
+  }
+  throw primary.error;
 }
 
 async function loadCustomerData(user) {
-  const [profileResult, licenseResult] = await Promise.all([
-    supabase.from("patronus_profiles").select("full_name,is_admin").eq("user_id", user.id).maybeSingle(),
-    supabase.from("patronus_licenses").select("id,product_code,app_code,license_key,status,assigned_at").eq("user_id", user.id).order("assigned_at", { ascending: false })
+  const [profile, licenses] = await Promise.all([
+    fetchProfileCompat(user.id),
+    fetchOwnLicensesCompat(user.id)
   ]);
-  if (profileResult.error) throw profileResult.error;
-  if (licenseResult.error) throw licenseResult.error;
-  const profile = profileResult.data || {};
-  const licenses = licenseResult.data || [];
+
+  currentOrg = null;
+  let orgFetchError = null;
+  if (profile.organization_id) {
+    const { data: orgData, error: orgError } = await supabase
+      .from("patronus_organizations")
+      .select("id,name,allowed_domain")
+      .eq("id", profile.organization_id)
+      .maybeSingle();
+    if (orgError) orgFetchError = orgError;
+    else if (orgData) currentOrg = orgData;
+  }
+
+  const isOrgAdmin = Boolean(profile.organization_id && profile.org_role === "admin");
+
   byId("portal-welcome-title").textContent = profile.full_name ? "Welcome, " + profile.full_name : "Your Patronus account";
   byId("portal-user-email").textContent = user.email || "";
   byId("portal-profile-name").textContent = profile.full_name || "Not provided";
   byId("portal-profile-email").textContent = user.email || "—";
-  byId("portal-account-type").textContent = profile.is_admin ? "Administrator" : "Customer";
+  byId("portal-account-type").textContent = profile.is_admin
+    ? "Administrator"
+    : (isOrgAdmin ? "Organisation Admin" : (currentOrg ? "Organisation Member" : "Customer"));
+
+  const orgRow = byId("portal-profile-org-row");
+  if (currentOrg) {
+    orgRow.classList.remove("hidden");
+    byId("portal-profile-org").textContent = currentOrg.name + (currentOrg.allowed_domain ? " (@" + currentOrg.allowed_domain + ")" : "");
+  } else {
+    orgRow.classList.add("hidden");
+  }
+
   renderAppAccess(licenses);
   renderOwnLicenses(licenses);
+
+  const hasActiveLicense = licenses.some((license) => license.status === "active");
+  loadLauncherDownloads(hasActiveLicense);
+  loadBillingAndInvoices(user.id);
+
+  const orgSection = byId("portal-org-admin");
+  orgSection.classList.toggle("hidden", !isOrgAdmin);
+  if (isOrgAdmin) {
+    byId("portal-org-name").textContent = currentOrg && currentOrg.name ? currentOrg.name + " licences" : "Organisation licences";
+    byId("portal-org-domain-note").textContent = currentOrg && currentOrg.allowed_domain ? "Locked to @" + currentOrg.allowed_domain : "";
+    await loadOrgData(currentOrg);
+    if (orgFetchError) {
+      setMessage(byId("portal-org-message"), "Organisation details could not be loaded: " + (orgFetchError.message || "check patronus_organizations permissions."), "error");
+    }
+  }
+
   byId("portal-admin").classList.toggle("hidden", !profile.is_admin);
   if (profile.is_admin) await loadAdminData();
+}
+
+function formatBillingPlanLabel(row) {
+  if (row.app_code === "pdfcraft") return "Patronus PDF · £9.99/mo";
+  if (row.app_code === "designcraft") return "Patronus Design · £19.99/mo";
+  if (row.app_code === "photocraft") return "Patronus Photo · £19.99/mo";
+  if (row.stripe_price_id === "price_1UkToVFQElEemgviSin6b2fE") return "Patronus Creative Cloud · £29.99/mo";
+  if (row.stripe_price_id === "price_1UkTqsFQElEemgvitmdcJQ9v") return "Patronus Enterprise · £39.99/mo";
+  return "Patronus Subscription";
+}
+
+function formatShortDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+async function downloadZohoInvoicePdf(zohoInvoiceId, buttonEl) {
+  const msgEl = byId("portal-billing-message");
+  setMessage(msgEl, "");
+  const originalText = buttonEl.textContent;
+  buttonEl.disabled = true;
+  buttonEl.textContent = "Loading PDF…";
+  try {
+    const { data: sessionData } = await supabase.auth.getSession();
+    const accessToken = sessionData && sessionData.session ? sessionData.session.access_token : "";
+    if (!accessToken) throw new Error("Please sign in again to download invoices.");
+
+    const response = await fetch(SUPABASE_URL + "/functions/v1/zoho-invoice-pdf", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + accessToken,
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ zoho_invoice_id: String(zohoInvoiceId) })
+    });
+
+    if (!response.ok) {
+      let errMsg = "Could not download invoice PDF.";
+      try {
+        const body = await response.json();
+        if (body && body.error) errMsg = body.error;
+      } catch (_) {}
+      if (response.status === 404) {
+        errMsg = "Deploy the zoho-invoice-pdf Edge Function in Supabase to enable PDF downloads.";
+      }
+      throw new Error(errMsg);
+    }
+
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = "Patronus-Invoice-" + String(zohoInvoiceId).replace(/[^\w-]/g, "") + ".pdf";
+    link.rel = "noopener noreferrer";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+    showPortalToast("Invoice PDF downloaded.");
+  } catch (error) {
+    setMessage(msgEl, error.message || "Could not download invoice PDF.", "error");
+  } finally {
+    buttonEl.disabled = false;
+    buttonEl.textContent = originalText;
+  }
+}
+
+async function loadBillingAndInvoices(userId) {
+  const billingList = byId("portal-billing-list");
+  const invoicesList = byId("portal-invoices-list");
+  const msgEl = byId("portal-billing-message");
+  if (!billingList || !invoicesList) return;
+
+  setMessage(msgEl, "");
+  billingList.textContent = "";
+  invoicesList.textContent = "";
+
+  const [billingRes, invoicesRes] = await Promise.all([
+    supabase
+      .from("patronus_billing")
+      .select("id,app_code,stripe_price_id,stripe_subscription_id,subscription_status,last_invoice_id,last_zoho_invoice_id,updated_at")
+      .eq("user_id", userId)
+      .order("updated_at", { ascending: false }),
+    supabase
+      .from("patronus_zoho_invoices")
+      .select("stripe_invoice_id,stripe_subscription_id,zoho_invoice_id,status,created_at,updated_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+  ]);
+
+  if (billingRes.error) {
+    const p = document.createElement("p");
+    p.className = "portal-muted portal-small";
+    p.style.margin = "0";
+    p.textContent = "Billing records unavailable until read access is enabled in Supabase.";
+    billingList.appendChild(p);
+  } else {
+    const rows = Array.isArray(billingRes.data) ? billingRes.data : [];
+    if (!rows.length) {
+      const p = document.createElement("p");
+      p.className = "portal-muted portal-small";
+      p.style.margin = "0";
+      p.textContent = "No Stripe subscriptions recorded on this account yet.";
+      billingList.appendChild(p);
+    } else {
+      rows.forEach((row) => {
+        const item = document.createElement("div");
+        item.className = "portal-billing-item";
+
+        const info = document.createElement("div");
+        info.className = "portal-billing-item-info";
+        const title = document.createElement("b");
+        title.textContent = formatBillingPlanLabel(row);
+        const sub = document.createElement("span");
+        const updated = formatShortDate(row.updated_at);
+        sub.textContent = (updated ? "Updated " + updated : "") + (row.stripe_subscription_id ? (updated ? " · " : "") + row.stripe_subscription_id : "");
+        info.appendChild(title);
+        info.appendChild(sub);
+
+        const right = document.createElement("div");
+        right.className = "portal-billing-item-right";
+        const badge = document.createElement("span");
+        const cleanStatus = String(row.subscription_status || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+        badge.className = "portal-status " + cleanStatus;
+        badge.textContent = String(row.subscription_status || "unknown").replace(/_/g, " ").toUpperCase();
+        right.appendChild(badge);
+
+        item.appendChild(info);
+        item.appendChild(right);
+        billingList.appendChild(item);
+      });
+    }
+  }
+
+  if (invoicesRes.error) {
+    const p = document.createElement("p");
+    p.className = "portal-muted portal-small";
+    p.style.margin = "0";
+    p.textContent = "Invoice history unavailable until read access is enabled in Supabase.";
+    invoicesList.appendChild(p);
+  } else {
+    const invoices = Array.isArray(invoicesRes.data) ? invoicesRes.data : [];
+    if (!invoices.length) {
+      const p = document.createElement("p");
+      p.className = "portal-muted portal-small";
+      p.style.margin = "0";
+      p.textContent = "No Zoho invoices issued yet.";
+      invoicesList.appendChild(p);
+    } else {
+      invoices.forEach((inv) => {
+        const item = document.createElement("div");
+        item.className = "portal-billing-item";
+
+        const info = document.createElement("div");
+        info.className = "portal-billing-item-info";
+        const title = document.createElement("b");
+        title.textContent = formatShortDate(inv.created_at) || "Invoice";
+        const ref = document.createElement("span");
+        ref.textContent = inv.zoho_invoice_id ? "Zoho #" + inv.zoho_invoice_id : (inv.stripe_invoice_id || "—");
+        info.appendChild(title);
+        info.appendChild(ref);
+
+        const right = document.createElement("div");
+        right.className = "portal-billing-item-right";
+        const badge = document.createElement("span");
+        const cleanStatus = String(inv.status || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+        badge.className = "portal-status " + cleanStatus;
+        badge.textContent = String(inv.status || "pending").toUpperCase();
+        right.appendChild(badge);
+
+        if (inv.zoho_invoice_id) {
+          const pdfBtn = document.createElement("button");
+          pdfBtn.type = "button";
+          pdfBtn.className = "btn btn-sm";
+          pdfBtn.textContent = "PDF";
+          pdfBtn.setAttribute("aria-label", "Download invoice PDF " + inv.zoho_invoice_id);
+          pdfBtn.addEventListener("click", () => downloadZohoInvoicePdf(inv.zoho_invoice_id, pdfBtn));
+          right.appendChild(pdfBtn);
+        }
+
+        item.appendChild(info);
+        item.appendChild(right);
+        invoicesList.appendChild(item);
+      });
+    }
+  }
+}
+
+function formatDownloadSize(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n <= 0) return "";
+  if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + " MB";
+  return Math.max(1, Math.round(n / 1024)) + " KB";
+}
+
+function triggerVerifiedDownload(downloadUrl, filename) {
+  let parsed;
+  try {
+    parsed = new URL(downloadUrl);
+  } catch (_) {
+    throw new Error("Download link could not be verified.");
+  }
+  if (parsed.protocol !== "https:") {
+    throw new Error("Download link must use HTTPS.");
+  }
+  const link = document.createElement("a");
+  link.href = parsed.toString();
+  if (filename) link.download = String(filename).replace(/[^\w.-]/g, "_");
+  link.rel = "noopener noreferrer";
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+async function invokeLauncherFunction(payload) {
+  const { data, error } = await supabase.functions.invoke("launcher-download", {
+    body: payload
+  });
+  if (error) {
+    const status = error.context && typeof error.context.status === "number" ? error.context.status : 0;
+    let message = error.message || "Download request failed.";
+    try {
+      if (error.context && typeof error.context.json === "function") {
+        const body = await error.context.json();
+        if (body && body.error) message = body.error;
+      }
+    } catch (_) {}
+    const err = new Error(message);
+    err.status = status;
+    throw err;
+  }
+  if (data && data.error) throw new Error(data.error);
+  return data;
+}
+
+function createLauncherDownloadButton(label, metaText, assetId, isPrimary) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = isPrimary ? "btn btn-primary btn-sm portal-launcher-btn" : "btn btn-sm portal-launcher-btn";
+
+  const labelSpan = document.createElement("span");
+  labelSpan.textContent = label;
+  btn.appendChild(labelSpan);
+
+  if (metaText) {
+    const metaSpan = document.createElement("span");
+    metaSpan.className = "portal-launcher-btn-meta";
+    metaSpan.textContent = metaText;
+    btn.appendChild(metaSpan);
+  }
+
+  btn.addEventListener("click", async () => {
+    const msgEl = byId("portal-launcher-message");
+    setMessage(msgEl, "");
+    const originalLabel = labelSpan.textContent;
+    btn.disabled = true;
+    labelSpan.textContent = "Preparing download…";
+    try {
+      const result = await invokeLauncherFunction(
+        assetId ? { action: "download", asset_id: assetId } : { action: "download" }
+      );
+      if (!result || !result.download_url) {
+        throw new Error("No download URL was returned.");
+      }
+      triggerVerifiedDownload(result.download_url, result.filename || "Patronus-Launcher.zip");
+      showPortalToast("Starting Patronus Launcher download…");
+    } catch (error) {
+      setMessage(msgEl, error.message || "Could not start launcher download.", "error");
+    } finally {
+      btn.disabled = false;
+      labelSpan.textContent = originalLabel;
+    }
+  });
+
+  return btn;
+}
+
+function detectUserOS() {
+  const ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
+  if (/win/i.test(ua)) return "Windows";
+  if (/mac/i.test(ua)) return "macOS";
+  if (/linux/i.test(ua)) return "Linux";
+  return "";
+}
+
+async function loadLauncherDownloads(hasActiveLicense) {
+  const section = byId("portal-launcher-section");
+  const unlocked = byId("portal-launcher-unlocked");
+  const locked = byId("portal-launcher-locked");
+  const versionBadge = byId("portal-launcher-version");
+  const actions = byId("portal-launcher-actions");
+  const msgEl = byId("portal-launcher-message");
+
+  section.classList.remove("hidden");
+  setMessage(msgEl, "");
+  actions.textContent = "";
+
+  if (!hasActiveLicense) {
+    unlocked.classList.add("hidden");
+    locked.classList.remove("hidden");
+    versionBadge.textContent = "LICENCE REQUIRED";
+    return;
+  }
+
+  locked.classList.add("hidden");
+  unlocked.classList.remove("hidden");
+  versionBadge.textContent = "Checking latest build…";
+
+  try {
+    const info = await invokeLauncherFunction({ action: "list" });
+    const rawAssets = Array.isArray(info && info.assets) ? info.assets : [];
+    const userOS = detectUserOS();
+    const assets = [...rawAssets].sort((a, b) => {
+      const aMatch = userOS && String(a.platform || "").startsWith(userOS) ? 0 : 1;
+      const bMatch = userOS && String(b.platform || "").startsWith(userOS) ? 0 : 1;
+      return aMatch - bMatch;
+    });
+    versionBadge.textContent = (info && info.version) ? info.version : "Release pending";
+
+    if (assets.length > 0) {
+      assets.forEach((asset, index) => {
+        const label = asset.platform ? "Download for " + asset.platform : "Download " + (asset.name || "Launcher");
+        const meta = formatDownloadSize(asset.size);
+        actions.appendChild(createLauncherDownloadButton(label, meta, asset.id, index === 0));
+      });
+    } else {
+      setMessage(msgEl, "Desktop installers for Windows, macOS, and Linux will appear here as soon as the first release is published.");
+    }
+  } catch (error) {
+    const notDeployed = error.status === 404 || /Failed to send a request to the Edge Function/i.test(error.message || "");
+    versionBadge.textContent = "ACTIVE LICENCE";
+    if (notDeployed) {
+      setMessage(msgEl, "Deploy the launcher-download Edge Function in Supabase to enable verified launcher downloads.");
+    } else {
+      setMessage(msgEl, error.message || "Could not load launcher downloads.", "error");
+    }
+  }
 }
 
 async function adminAction(action, payload = {}) {
@@ -3622,7 +4756,7 @@ function renderCustomers(customers) {
 function renderAdminLicenses(licenses) {
   byId("portal-admin-licenses").innerHTML = licenses.length ? licenses.map((license) => {
     const target = adminCustomers.find((customer) => customer.user_id === license.user_id);
-    const customerLabel = target ? (target.full_name || target.email || target.user_id) : license.user_id;
+    const customerLabel = license.assigned_email || (target ? (target.full_name || target.email || target.user_id) : (license.user_id || "Unassigned"));
     return '<div class="portal-admin-license"><div><div class="portal-license-head">' + renderLicenseIcons(license) +
       '<b>' + escapeHtml(productName(license.product_code)) +
       ' · ' + escapeHtml(license.app_code ? appName(license.app_code) : "All apps") + '</b></div>' +
@@ -3665,9 +4799,14 @@ async function loadAdminData() {
 
 async function showSession(user) {
   currentUser = user;
+  currentOrg = null;
+  orgLicenses = [];
   authView.classList.add("hidden");
   dashboard.classList.remove("hidden");
+  byId("portal-launcher-section").classList.add("hidden");
+  byId("portal-org-admin").classList.add("hidden");
   byId("portal-admin").classList.add("hidden");
+  byId("portal-password-setup").classList.toggle("hidden", !needsPasswordSetup);
   byId("portal-app-access").innerHTML = '<p class="portal-muted portal-small">Loading your application access…</p>';
   byId("portal-own-licenses").innerHTML = '<p class="portal-muted portal-small">Loading licences…</p>';
   try {
@@ -3767,6 +4906,90 @@ byId("portal-assign-form").addEventListener("submit", async (event) => {
   }
 });
 
+byId("portal-toggle-password-btn").addEventListener("click", () => {
+  const form = byId("portal-change-password-form");
+  const msgEl = byId("portal-account-pw-message");
+  setMessage(msgEl, "");
+  const opening = form.classList.contains("hidden");
+  form.classList.toggle("hidden", !opening);
+  if (opening) byId("portal-account-new-password").focus();
+});
+
+byId("portal-account-cancel-pw").addEventListener("click", () => {
+  const form = byId("portal-change-password-form");
+  form.reset();
+  form.classList.add("hidden");
+  setMessage(byId("portal-account-pw-message"), "");
+});
+
+byId("portal-change-password-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const msgEl = byId("portal-account-pw-message");
+  const saveBtn = byId("portal-account-save-pw");
+  const pw = byId("portal-account-new-password").value;
+  const confirmPw = byId("portal-account-confirm-password").value;
+  setMessage(msgEl, "");
+  if (pw.length < 8) {
+    setMessage(msgEl, "Password must be at least 8 characters.", "error");
+    return;
+  }
+  if (pw !== confirmPw) {
+    setMessage(msgEl, "Passwords do not match.", "error");
+    return;
+  }
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Updating…";
+  try {
+    const { error } = await supabase.auth.updateUser({ password: pw });
+    if (error) throw error;
+    byId("portal-change-password-form").reset();
+    byId("portal-change-password-form").classList.add("hidden");
+    setMessage(msgEl, "Password updated and synced to your Patronus account.", "success");
+    showPortalToast("Password updated successfully.");
+  } catch (error) {
+    setMessage(msgEl, error.message || "Could not update password.", "error");
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Update password";
+  }
+});
+
+byId("portal-send-reset-btn").addEventListener("click", async () => {
+  if (!currentUser || !currentUser.email) return;
+  const btn = byId("portal-send-reset-btn");
+  const msgEl = byId("portal-account-pw-message");
+  btn.disabled = true;
+  setMessage(msgEl, "Sending password reset email…");
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(currentUser.email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (error) throw error;
+    setMessage(msgEl, "Password reset link sent to " + currentUser.email + ".", "success");
+    showPortalToast("Password reset email sent.");
+  } catch (error) {
+    setMessage(msgEl, error.message || "Could not send password reset email.", "error");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+byId("portal-refresh-billing").addEventListener("click", async () => {
+  if (!currentUser) return;
+  await loadBillingAndInvoices(currentUser.id);
+  showPortalToast("Billing and invoices refreshed.");
+});
+
+byId("portal-refresh-org").addEventListener("click", async () => {
+  if (!currentOrg) return;
+  try {
+    await loadOrgData(currentOrg);
+    showPortalToast("Organisation licences refreshed.");
+  } catch (error) {
+    showPortalToast("Could not refresh organisation licences: " + error.message);
+  }
+});
+
 byId("portal-refresh-admin").addEventListener("click", async () => {
   try {
     await loadAdminData();
@@ -3806,9 +5029,44 @@ byId("portal-test-zoho").addEventListener("click", async () => {
   }
 });
 
+byId("portal-password-setup-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const msgEl = byId("portal-password-setup-message");
+  const saveBtn = byId("portal-save-password-btn");
+  const pw = byId("portal-new-password").value;
+  const confirmPw = byId("portal-confirm-password").value;
+  setMessage(msgEl, "");
+  if (pw.length < 8) {
+    setMessage(msgEl, "Password must be at least 8 characters.", "error");
+    return;
+  }
+  if (pw !== confirmPw) {
+    setMessage(msgEl, "Passwords do not match.", "error");
+    return;
+  }
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Saving…";
+  try {
+    const { error } = await supabase.auth.updateUser({ password: pw });
+    if (error) throw error;
+    needsPasswordSetup = false;
+    byId("portal-password-setup-form").reset();
+    byId("portal-password-setup").classList.add("hidden");
+    showPortalToast("Password saved. Your Patronus account is ready.");
+  } catch (error) {
+    setMessage(msgEl, error.message || "Could not save password.", "error");
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Save password";
+  }
+});
+
 supabase.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_OUT" || !session) {
     showSignedOut();
+  } else if (event === "PASSWORD_RECOVERY") {
+    needsPasswordSetup = true;
+    queueMicrotask(() => showSession(session.user));
   } else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
     queueMicrotask(() => showSession(session.user));
   }
